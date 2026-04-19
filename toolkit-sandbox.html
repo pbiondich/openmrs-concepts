@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMRS · Toolkit Section — sandbox</title>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="240" fill="#F4EFE6"/>
+    <g transform="translate(60, 60)">
+      <rect x="0" y="0" width="40" height="40" fill="#E85D2F"/>
+      <rect x="44" y="0" width="40" height="40" fill="#1C9B8E"/>
+      <rect x="88" y="0" width="40" height="40" fill="#ECB11F"/>
+      <rect x="0" y="44" width="40" height="40" fill="#5D4BA0"/>
+      <rect x="44" y="44" width="40" height="40" fill="#E85D2F"/>
+      <rect x="88" y="44" width="40" height="40" fill="#1C9B8E"/>
+    </g>
+  </svg>
+</template>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --orange: #E85D2F; --teal: #1C9B8E; --yellow: #ECB11F; --purple: #5D4BA0;
+    --ink: #0E1414; --ash: #6B6B66; --cream: #F4EFE6; --bone: #FBF8F2;
+    --rule: rgba(14,20,20,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #E8E4DC; font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+
+  .page-wrap { padding: 48px 40px 96px; }
+  .intro { max-width: 820px; margin: 0 auto 48px; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+  .intro h1 { font-family: Fraunces, serif; font-size: 44px; line-height: 1.1; font-weight: 400; letter-spacing: -1.2px; margin: 0 0 18px; text-wrap: balance; }
+  .intro h1 em { font-style: italic; color: var(--orange); }
+  .intro p { font-size: 15px; line-height: 1.6; color: #3C3C3A; margin: 0; max-width: 70ch; }
+  .intro p + p { margin-top: 12px; }
+  .intro b { color: var(--ink); font-weight: 600; }
+  .intro ul { font-size: 14px; line-height: 1.7; color: #3C3C3A; margin: 14px 0 0; padding-left: 18px; }
+  .intro ul li::marker { color: var(--teal); }
+
+  .section { max-width: 1520px; margin: 0 auto 72px; }
+  .section-head { display: flex; gap: 24px; align-items: baseline; margin-bottom: 20px; padding: 0 12px; flex-wrap: wrap; }
+  .section-head .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); }
+  .section-head h2 { font-family: Fraunces, serif; font-size: 28px; font-weight: 400; margin: 0; letter-spacing: -0.3px; }
+  .section-head p { font-size: 13.5px; color: var(--ash); margin: 0; max-width: 680px; line-height: 1.55; flex: 1 1 380px; }
+
+  .artboard {
+    width: 1440px; margin: 0 auto; background: #fff;
+    box-shadow: 0 30px 80px -40px rgba(0,0,0,0.25);
+    border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
+  }
+  .artboard-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--ash); padding: 12px 16px;
+    border-bottom: 1px solid var(--rule); background: var(--bone);
+    display: flex; justify-content: space-between;
+  }
+
+  /* ─── shared Rising context ─── */
+  .rising { font-family: Inter, sans-serif; color: var(--ink); background: #F4EFE6; padding: 64px 0 72px; }
+
+  /* Common toolkit header — reused across variations */
+  .tk-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); }
+
+  /* ─────────────────────────────────────────────────────────────
+     V5 · THE PANTRY  (CURRENT FAVOURITE)
+     "Recipe" framing. Outcome-first headline, then six ingredients
+     in suggested reading order. Each ingredient gets a hand-set
+     serial ("SERVES 60+ COUNTRIES"), a body, and a pantry card that
+     lists what's actually in it. Closes on the reason it all matters.
+  ───────────────────────────────────────────────────────────── */
+  .tk5 { padding: 0 80px; }
+
+  .tk5 .head { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; padding-bottom: 36px; border-bottom: 2px solid var(--ink); align-items: end; }
+  .tk5 .head .l .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 18px; }
+  .tk5 .head h3 { font-family: Fraunces, serif; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -1.8px; margin: 0; text-wrap: balance; }
+  .tk5 .head h3 em { font-style: italic; color: var(--orange); }
+  .tk5 .head .r { font-size: 15px; line-height: 1.65; color: #2A2A28; padding-bottom: 12px; max-width: 52ch; }
+  .tk5 .head .r b { color: var(--ink); font-weight: 600; }
+  .tk5 .head .r .note { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; color: var(--ash); text-transform: uppercase; margin-top: 14px; display: block; }
+
+  /* master list header — "the pantry" */
+  .tk5 .pantry-head {
+    display: grid; grid-template-columns: 56px 1fr 110px 1fr; gap: 32px;
+    padding: 20px 0 16px; border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.6px; color: var(--ash); text-transform: uppercase;
+  }
+
+  .tk5 .ing {
+    display: grid; grid-template-columns: 56px 1fr 110px 1fr; gap: 32px;
+    padding: 40px 0; border-bottom: 1px solid var(--rule); align-items: start;
+  }
+  .tk5 .ing:last-of-type { border-bottom: 2px solid var(--ink); }
+
+  /* col 1 — serial */
+  .tk5 .ing .no { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: var(--ash); padding-top: 8px; }
+
+  /* col 2 — name + accent + tagline */
+  .tk5 .ing .name { padding-top: 2px; }
+  .tk5 .ing .name .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.6px; color: var(--teal); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .tk5 .ing .name .label .sw { width: 10px; height: 10px; border-radius: 50%; }
+  .tk5 .ing .name h4 { font-family: Fraunces, serif; font-size: 38px; line-height: 1.02; font-weight: 400; letter-spacing: -0.9px; margin: 0 0 10px; }
+  .tk5 .ing .name h4 em { font-style: italic; color: var(--orange); }
+  .tk5 .ing .name .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.3px; color: var(--ash); text-transform: uppercase; }
+
+  /* col 3 — "serves" serial like a recipe card */
+  .tk5 .ing .serves { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: var(--ash); text-transform: uppercase; padding-top: 10px; line-height: 1.6; }
+  .tk5 .ing .serves b { display: block; color: var(--ink); font-family: Fraunces, serif; font-size: 22px; letter-spacing: -0.4px; text-transform: none; font-weight: 400; margin-bottom: 4px; }
+
+  /* col 4 — body copy + pantry card */
+  .tk5 .ing .body p { font-size: 14px; line-height: 1.65; color: #2A2A28; margin: 0 0 16px; max-width: 46ch; }
+  .tk5 .ing .body .card {
+    background: var(--bone); border: 1px solid var(--rule); padding: 14px 16px; margin-top: 4px;
+  }
+  .tk5 .ing .body .card .ch {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.6px; color: var(--ash);
+    text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between;
+  }
+  .tk5 .ing .body .card ul {
+    list-style: none; margin: 0; padding: 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2A2A28;
+  }
+  .tk5 .ing .body .card li { padding: 4px 0; display: flex; gap: 10px; align-items: baseline; border-bottom: 1px dashed var(--rule); }
+  .tk5 .ing .body .card li:last-child { border-bottom: none; }
+  .tk5 .ing .body .card li .k { color: var(--ash); min-width: 14ch; text-transform: uppercase; letter-spacing: 1px; font-size: 10px; }
+  .tk5 .ing .body .card li .v { flex: 1; }
+
+  /* closing line — the "why" */
+  .tk5 .kicker-close {
+    margin-top: 48px; padding: 28px 0 0;
+    display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: baseline;
+  }
+  .tk5 .kicker-close p {
+    font-family: Fraunces, serif; font-size: 32px; line-height: 1.18; font-weight: 400;
+    letter-spacing: -0.6px; margin: 0; max-width: 28ch; text-wrap: balance;
+  }
+  .tk5 .kicker-close p em { font-style: italic; color: var(--orange); }
+  .tk5 .kicker-close .sig {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px;
+    color: var(--ash); text-transform: uppercase; text-align: right; line-height: 1.7;
+  }
+  .tk5 .kicker-close .sig b { color: var(--ink); font-family: Fraunces, serif; font-size: 16px; text-transform: none; letter-spacing: -0.2px; font-weight: 500; display: block; margin-bottom: 4px; }
+
+  /* ─────────────────────────────────────────────────────────────
+     V1 · EDITORIAL STACK
+     Full-width rows. Each pillar reads like a chapter.
+     Number + name + body + supporting line of what it includes.
+  ───────────────────────────────────────────────────────────── */
+  .tk1 { padding: 0 80px; }
+  .tk1 .head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; padding-bottom: 40px; border-bottom: 2px solid var(--ink); margin-bottom: 0; align-items: end; }
+  .tk1 .head .l .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 18px; }
+  .tk1 .head h3 { font-family: Fraunces, serif; font-size: 60px; line-height: 1.02; font-weight: 400; letter-spacing: -1.6px; margin: 0; text-wrap: balance; }
+  .tk1 .head h3 em { font-style: italic; color: var(--orange); }
+  .tk1 .head .r { font-size: 15px; line-height: 1.6; color: #3C3C3A; max-width: 48ch; padding-bottom: 10px; }
+  .tk1 .head .r b { color: var(--ink); font-weight: 600; }
+
+  .tk1 .row { display: grid; grid-template-columns: 72px 1fr 1.4fr; gap: 40px; padding: 36px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .tk1 .row:last-child { border-bottom: 2px solid var(--ink); }
+  .tk1 .row .n { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: var(--ash); padding-top: 8px; }
+  .tk1 .row .name { font-family: Fraunces, serif; font-size: 34px; line-height: 1.05; font-weight: 400; letter-spacing: -0.6px; padding-top: 4px; }
+  .tk1 .row .name .accent { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: 3px; margin-right: 12px; }
+  .tk1 .row .body p { font-size: 14px; line-height: 1.65; color: #2A2A28; margin: 0 0 14px; max-width: 58ch; }
+  .tk1 .row .body .inc { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; color: var(--ash); text-transform: uppercase; margin-bottom: 6px; }
+  .tk1 .row .body .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tk1 .row .body .chip { font-size: 12px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 2px; background: var(--bone); color: #2A2A28; }
+
+  /* ─────────────────────────────────────────────────────────────
+     V2 · NUMBERED GRID  (2 × 3)
+     Big serif numbers, disciplined grid, no icons.
+     Each pillar gets a real "what's included" deliverable list.
+  ───────────────────────────────────────────────────────────── */
+  .tk2 { padding: 0 56px; }
+  .tk2 .head { margin-bottom: 40px; max-width: 960px; }
+  .tk2 .head .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 18px; }
+  .tk2 .head h3 { font-family: Fraunces, serif; font-size: 48px; line-height: 1.05; font-weight: 400; letter-spacing: -1.2px; margin: 0 0 16px; text-wrap: balance; }
+  .tk2 .head h3 em { font-style: italic; color: var(--orange); }
+  .tk2 .head p { font-size: 15px; line-height: 1.6; color: #3C3C3A; margin: 0; max-width: 64ch; }
+  .tk2 .head p b { color: var(--ink); font-weight: 600; }
+
+  .tk2 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .tk2 .tile { background: var(--bone); padding: 32px 28px 28px; display: flex; flex-direction: column; gap: 16px; min-height: 320px; }
+  .tk2 .tile .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .tk2 .tile .n { font-family: Fraunces, serif; font-size: 44px; line-height: 1; font-weight: 400; color: var(--ink); letter-spacing: -0.8px; }
+  .tk2 .tile .stripe { width: 40px; height: 6px; border-radius: 1px; margin-top: 14px; }
+  .tk2 .tile h4 { font-family: Fraunces, serif; font-size: 24px; font-weight: 500; margin: 0; letter-spacing: -0.3px; }
+  .tk2 .tile p { font-size: 13.5px; color: #2A2A28; line-height: 1.55; margin: 0; }
+  .tk2 .tile ul { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--ash); margin: auto 0 0; padding: 12px 0 0; list-style: none; border-top: 1px dashed var(--rule); text-transform: uppercase; }
+  .tk2 .tile ul li { padding: 3px 0; }
+
+  /* ─────────────────────────────────────────────────────────────
+     V3 · TYPE-FORWARD WALL
+     Mostly type. Pillars are giant italic serif words stacked like a poem.
+     Hover/focus reveals detail. Static preview shows one expanded.
+  ───────────────────────────────────────────────────────────── */
+  .tk3 { padding: 0 56px; }
+  .tk3 .head { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-bottom: 28px; align-items: end; margin-bottom: 20px; }
+  .tk3 .head .l .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 14px; }
+  .tk3 .head h3 { font-family: Fraunces, serif; font-size: 56px; line-height: 1.02; font-weight: 400; letter-spacing: -1.4px; margin: 0; }
+  .tk3 .head h3 em { font-style: italic; color: var(--orange); }
+  .tk3 .head .r { font-size: 14px; line-height: 1.6; color: #3C3C3A; max-width: 46ch; padding-bottom: 18px; }
+
+  .tk3 .wall { border-top: 2px solid var(--ink); }
+  .tk3 .line { display: grid; grid-template-columns: 60px 1fr auto; gap: 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--rule); cursor: pointer; transition: background 0.3s; }
+  .tk3 .line:hover { background: rgba(255,255,255,0.5); }
+  .tk3 .line .n { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: var(--ash); padding-top: 14px; }
+  .tk3 .line .word { font-family: Fraunces, serif; font-style: italic; font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: -2px; color: var(--ink); transition: color 0.3s; }
+  .tk3 .line:hover .word { color: var(--orange); }
+  .tk3 .line:nth-child(2):hover .word { color: var(--orange); }
+  .tk3 .line:nth-child(3):hover .word { color: var(--teal); }
+  .tk3 .line:nth-child(4):hover .word { color: var(--yellow); }
+  .tk3 .line:nth-child(5):hover .word { color: var(--purple); }
+  .tk3 .line:nth-child(6):hover .word { color: var(--orange); }
+  .tk3 .line:nth-child(7):hover .word { color: var(--teal); }
+  .tk3 .line .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: var(--ash); max-width: 38ch; text-transform: uppercase; text-align: right; padding-top: 28px; }
+
+  /* reveal: hidden by default, shown when .open */
+  .tk3 .line .reveal { display: none; }
+  .tk3 .open .reveal { grid-column: 2 / -1; padding-top: 16px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; font-size: 14px; line-height: 1.6; color: #2A2A28; }
+  .tk3 .open .reveal .left p { margin: 0 0 10px; max-width: 60ch; }
+  .tk3 .open .reveal .right { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.2px; color: var(--ash); text-transform: uppercase; display: flex; flex-direction: column; gap: 6px; }
+  .tk3 .open .word { color: var(--orange); }
+  .tk3 .open:nth-child(1) .word { color: var(--orange); }
+  .tk3 .open:nth-child(2) .word { color: var(--teal); }
+  .tk3 .open:nth-child(3) .word { color: var(--yellow); }
+  .tk3 .open:nth-child(4) .word { color: var(--purple); }
+  .tk3 .open:nth-child(5) .word { color: var(--orange); }
+  .tk3 .open:nth-child(6) .word { color: var(--teal); }
+
+  /* ─────────────────────────────────────────────────────────────
+     V4 · SYSTEM DIAGRAM
+     Big headline + a visual "stack" showing software sitting on/between
+     the support pillars. Left column diagram, right column captions.
+  ───────────────────────────────────────────────────────────── */
+  .tk4 { padding: 0 56px; }
+  .tk4 .head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; margin-bottom: 44px; align-items: end; }
+  .tk4 .head .l .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 16px; }
+  .tk4 .head h3 { font-family: Fraunces, serif; font-size: 52px; line-height: 1.03; font-weight: 400; letter-spacing: -1.3px; margin: 0; text-wrap: balance; }
+  .tk4 .head h3 em { font-style: italic; color: var(--orange); }
+  .tk4 .head .r p { font-size: 14.5px; line-height: 1.6; color: #3C3C3A; margin: 0 0 10px; max-width: 50ch; }
+  .tk4 .head .r b { color: var(--ink); font-weight: 600; }
+
+  .tk4 .body { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .tk4 .diagram {
+    position: relative; aspect-ratio: 760 / 510; background: var(--bone);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tk4 .diagram svg { width: 100%; height: 100%; overflow: visible; }
+  .tk4 .diagram .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.4px;
+    text-transform: uppercase; fill: var(--ink);
+  }
+  .tk4 .diagram .label-sub { fill: var(--ash); font-size: 9px; }
+  .tk4 .diagram .center-word { font-family: Fraunces, serif; font-size: 22px; font-style: italic; fill: var(--ink); letter-spacing: -0.5px; }
+  .tk4 .diagram .center-sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.6px; fill: var(--ash); text-transform: uppercase; }
+
+  .tk4 .captions { display: flex; flex-direction: column; }
+  .tk4 .cap { padding: 22px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 24px 1fr; gap: 16px; }
+  .tk4 .cap:first-child { border-top: 2px solid var(--ink); }
+  .tk4 .cap:last-child { border-bottom: 2px solid var(--ink); }
+  .tk4 .cap .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 10px; }
+  .tk4 .cap h4 { font-family: Fraunces, serif; font-size: 20px; font-weight: 500; margin: 0 0 5px; letter-spacing: -0.2px; }
+  .tk4 .cap p { font-size: 13.5px; line-height: 1.55; color: #2A2A28; margin: 0; max-width: 50ch; }
+
+  /* ─── annotation panel under each variation ─── */
+  .notes {
+    max-width: 1440px; margin: 14px auto 0; padding: 14px 16px;
+    background: #fff; border: 1px solid var(--rule); border-radius: 4px;
+    font-size: 13px; line-height: 1.55; color: #2A2A28;
+    display: grid; grid-template-columns: 140px 1fr; gap: 18px;
+  }
+  .notes .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: var(--teal); text-transform: uppercase; }
+  .notes p { margin: 0 0 6px; }
+  .notes p b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- shared aperture mask so any logos inside variations cut correctly -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="aperture" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+      <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+      <circle cx="120" cy="120" r="76.67" fill="#000"/>
+    </mask>
+  </defs>
+</svg>
+
+<div class="page-wrap">
+
+  <div class="intro">
+    <div class="kicker">Sandbox · Rising homepage · §3 Toolkit</div>
+    <h1>Implementing a record system takes <em>more than software.</em></h1>
+    <p>The current toolkit section reads like any SaaS feature grid — six colored dots, six modules, no story. It understates what OpenMRS actually ships. You told me the real message is that <b>deploying a medical record system requires a whole package</b>, and the package includes:</p>
+    <ul>
+      <li>Enterprise-quality software</li>
+      <li>Clinical content (forms, concept dictionaries, program-specific tooling)</li>
+      <li>Documentation</li>
+      <li>OpenMRS Academy (education)</li>
+      <li>Community &amp; dedicated support</li>
+      <li>Strategic planning</li>
+    </ul>
+    <p style="margin-top: 20px;">Four takes below. Pick one (or mix pieces) and I'll fold it into all three Rising concepts.</p>
+  </div>
+
+  <!-- ─────────────── V5 · THE PANTRY (CURRENT FAVOURITE) ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">V5 · recommended</span>
+      <h2>The pantry</h2>
+      <p>Reframed around what you said: the community isn't shipping a product — it's stocking the pantry an implementer needs to feed a clinic. Six ingredients, in the order you'd naturally pick them up. Outcome-first headline, recipe-card treatment, closes on the reason the whole pantry exists rather than a button.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>V5 · The pantry · 1440 × desktop</span><span>openmrs.org</span></div>
+      <div class="rising">
+        <div class="tk5">
+
+          <div class="head">
+            <div class="l">
+              <div class="eyebrow">WHAT THE COMMUNITY SHIPS</div>
+              <h3>A record for every patient ... and <em>everything it takes</em> to keep one.</h3>
+            </div>
+            <div class="r">
+              <p>Running a medical record system takes more than software. The community builds and shares everything an implementer needs ... from a single clinic's first day to a nationwide rollout ten years in.</p>
+              <p><b>Six ingredients.</b> Pick them up in the order that makes sense for your setting.</p>
+              <span class="note">FREE TO TAKE · BETTER WHEN YOU GIVE BACK · MPL 2.0</span>
+            </div>
+          </div>
+
+          <div class="pantry-head">
+            <div>NO.</div>
+            <div>INGREDIENT</div>
+            <div>SERVES</div>
+            <div>WHAT'S IN IT</div>
+          </div>
+
+          <!-- 01 Academy -->
+          <div class="ing">
+            <div class="no">01</div>
+            <div class="name">
+              <div class="label"><span class="sw" style="background:var(--purple)"></span>LEARN WHAT MAKES AN EMR WORK</div>
+              <h4>OpenMRS Academy.</h4>
+              <div class="tag">EDUCATION · CERTIFICATION · BOOTCAMP</div>
+            </div>
+            <div class="serves">
+              <b>2,400+</b>
+              people trained<br>since 2019
+            </div>
+            <div class="body">
+              <p>Before anyone installs software in the clinic, a team has to understand what a production EMR actually requires. OpenMRS Academy is where implementers, developers, businesses and health settings learn it: self-paced online, with a certification track the ecosystem now recognises as a hiring signal.</p>
+              <div class="card">
+                <div class="ch"><span>PANTRY · OPENMRS ACADEMY</span><span>academy.openmrs.org</span></div>
+                <ul>
+                  <li><span class="k">IMPLEMENTER</span><span class="v">9-module foundation course</span></li>
+                  <li><span class="k">DEVELOPER</span><span class="v">O3 platform + module authoring</span></li>
+                  <li><span class="k">CLINICAL INFO.</span><span class="v">Concepts, forms, reporting</span></li>
+                  <li><span class="k">LIVE BOOTCAMP</span><span class="v">Annual, rotating host country</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 Software -->
+          <div class="ing">
+            <div class="no">02</div>
+            <div class="name">
+              <div class="label"><span class="sw" style="background:var(--orange)"></span>THE RECORD ITSELF</div>
+              <h4>The software.</h4>
+              <div class="tag">PLATFORM · 150+ MODULES · FHIR-NATIVE</div>
+            </div>
+            <div class="serves">
+              <b>25M+</b>
+              active patient<br>records
+            </div>
+            <div class="body">
+              <p>A full EMR platform — patient registration, clinical workflows, pharmacy, reporting — hardened over twenty years in facilities that can't afford downtime. Offline-first where connectivity is unreliable, FHIR-native where interoperability matters, modular from the kernel up.</p>
+              <div class="card">
+                <div class="ch"><span>PANTRY · SOFTWARE</span><span>openmrs.org / download</span></div>
+                <ul>
+                  <li><span class="k">CORE</span><span class="v">Platform 3.x, LTS channel</span></li>
+                  <li><span class="k">APP</span><span class="v">O3 reference frontend</span></li>
+                  <li><span class="k">MODULES</span><span class="v">150+ community-maintained</span></li>
+                  <li><span class="k">INTEROP</span><span class="v">FHIR R4, HL7 v2, openHIE</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 Documentation -->
+          <div class="ing">
+            <div class="no">03</div>
+            <div class="name">
+              <div class="label"><span class="sw" style="background:var(--yellow)"></span>HOW THE SOFTWARE WORKS</div>
+              <h4>Documentation.</h4>
+              <div class="tag">GUIDES · REFERENCE · HANDBOOKS</div>
+            </div>
+            <div class="serves">
+              <b>3,100+</b>
+              pages, kept<br>current
+            </div>
+            <div class="body">
+              <p>Every pathway — from localhost to a national rollout — written down and kept current by the people doing the work. Install guides, developer reference, ministry-facing briefs, upgrade notes. Not a wiki graveyard.</p>
+              <div class="card">
+                <div class="ch"><span>PANTRY · DOCUMENTATION</span><span>wiki.openmrs.org</span></div>
+                <ul>
+                  <li><span class="k">INSTALL</span><span class="v">Zero-to-running in &lt; 30 min</span></li>
+                  <li><span class="k">DEV REF</span><span class="v">APIs, extension points, SDKs</span></li>
+                  <li><span class="k">IMPLEMENTER</span><span class="v">Site-level deployment handbook</span></li>
+                  <li><span class="k">UPGRADE</span><span class="v">Version-by-version migration</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 Clinical content -->
+          <div class="ing">
+            <div class="no">04</div>
+            <div class="name">
+              <div class="label"><span class="sw" style="background:var(--teal)"></span>MAKE IT CLINICALLY USEFUL</div>
+              <h4>Clinical content.</h4>
+              <div class="tag">DICTIONARY · FORMS · PROGRAMS</div>
+            </div>
+            <div class="serves">
+              <b>55,000</b>
+              concepts<br>in CIEL
+            </div>
+            <div class="body">
+              <p>The concept dictionaries, forms, and program-specific tooling that make the platform clinically useful the day it's turned on. Start from a known-good baseline and adapt.</p>
+              <div class="card">
+                <div class="ch"><span>PANTRY · CLINICAL CONTENT</span><span>openconceptlab.org</span></div>
+                <ul>
+                  <li><span class="k">CONCEPTS</span><span class="v">CIEL dictionary, 55K terms</span></li>
+                  <li><span class="k">FORMS</span><span class="v">O3 form engine + library</span></li>
+                  <li><span class="k">PROGRAMS</span><span class="v">HIV · TB · MCH · PMTCT · NCD</span></li>
+                  <li><span class="k">STEWARDSHIP</span><span class="v">Clinician-led review cycle</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 Community & support -->
+          <div class="ing">
+            <div class="no">05</div>
+            <div class="name">
+              <div class="label"><span class="sw" style="background:var(--orange)"></span>WHEN YOU GET STUCK</div>
+              <h4>Community &amp; support.</h4>
+              <div class="tag">TALK FORUM · PARTNERS · SLA</div>
+            </div>
+            <div class="serves">
+              <b>8,400+</b>
+              contributors<br>since 2004
+            </div>
+            <div class="body">
+              <p>Ask the forum at 02:00 and someone in another timezone is there. Need an SLA? A network of implementation partners (Mekom, IntelliSOFT, ThoughtWorks and others) offer paid support without putting you behind a vendor paywall.</p>
+              <div class="card">
+                <div class="ch"><span>PANTRY · COMMUNITY &amp; SUPPORT</span><span>talk.openmrs.org</span></div>
+                <ul>
+                  <li><span class="k">FREE</span><span class="v">Talk forum · Slack · Tuesday call</span></li>
+                  <li><span class="k">PAID</span><span class="v">12 implementation partners</span></li>
+                  <li><span class="k">GOVERNANCE</span><span class="v">Community-elected board</span></li>
+                  <li><span class="k">RESPONSE</span><span class="v">Median forum reply &lt; 4h</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 Strategy -->
+          <div class="ing">
+            <div class="no">06</div>
+            <div class="name">
+              <div class="label"><span class="sw" style="background:var(--teal)"></span>FROM PILOT TO ENTERPRISE</div>
+              <h4>Strategic planning.</h4>
+              <div class="tag">READINESS · ARCHITECTURE · TCO</div>
+            </div>
+            <div class="serves">
+              <b>40+</b>
+              national-<br>scale rollouts
+            </div>
+            <div class="body">
+              <p>Scaling is hard. Whether it's planning for a national rollout, or building a five-year cost model, we can support your planning. We want you to avoid learning the expensive lessons yourself.</p>
+              <div class="card">
+                <div class="ch"><span>PANTRY · STRATEGIC PLANNING</span><span>openmrs.org / partners</span></div>
+                <ul>
+                  <li><span class="k">READINESS</span><span class="v">Pre-deployment workshop</span></li>
+                  <li><span class="k">ARCHITECTURE</span><span class="v">Peer-reviewed design</span></li>
+                  <li><span class="k">TCO</span><span class="v">5-year cost model template</span></li>
+                  <li><span class="k">PEER</span><span class="v">Introductions to sibling sites</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="kicker-close">
+            <p>We stock the pantry so the places where care is hardest to deliver <em>never have to build a record system from scratch.</em></p>
+            <div class="sig">
+              <b>The OpenMRS community</b>
+              8,400+ contributors<br>
+              60+ countries · est. 2004
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="tag">DESIGN NOTES</div>
+      <div>
+        <p><b>Frame:</b> Outcome-first headline — "a record for every patient" — then the six ingredients the community shares to make that possible. Reading order loosely tracks what an implementer actually picks up: learn first, then software, then docs, then make it clinical, then the humans behind it, then the strategy that takes you past pilot.</p>
+        <p><b>Recipe grid:</b> Four columns — serial · ingredient · serves (a real stat) · what's in it (a pantry card). The monospace "serves 25M+ active records" slot borrows the vocabulary of a recipe card but populates it with evidence of scale.</p>
+        <p><b>Close:</b> No CTA button. The closing line is the thesis — the pantry exists for underserved settings — signed off by the community. A button is easy to add later if you want one.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── V1 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">V1</span>
+      <h2>Editorial stack</h2>
+      <p>Full-width rows, one pillar per row, numbered 01–06. Reads like a chapter list. The small chip row under each body shows what "included" actually means — documentation pages, course names, forum channels — without turning the section into a feature comparison.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>V1 · Editorial stack · 1440 × desktop</span><span>openmrs.org</span></div>
+      <div class="rising">
+        <div class="tk1">
+          <div class="head">
+            <div class="l">
+              <div class="eyebrow">WHAT THE COMMUNITY SHIPS</div>
+              <h3>A record for every patient ... and <em>everything it takes</em> to keep one.</h3>
+            </div>
+            <div class="r">
+              <p>Running a medical record system takes more than software. The community builds and shares everything an implementer needs ... from a single clinic's first day to a nationwide rollout ten years in.</p>
+              <p><b>Six ingredients.</b> Pick them up in the order that makes sense for your setting.</p>
+              <span class="note">FREE TO TAKE · BETTER WHEN YOU GIVE BACK · MPL 2.0</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="n">01</div>
+            <div class="name"><span class="accent" style="background:var(--orange)"></span>Enterprise-quality software</div>
+            <div class="body">
+              <p>A full EMR platform — patient registration, clinical workflows, pharmacy, reporting — hardened over twenty years in facilities that can't afford downtime. Offline-first where connectivity is unreliable, FHIR-native where interoperability matters, modular from the kernel up.</p>
+              <div class="inc">INCLUDES</div>
+              <div class="chips"><span class="chip">Platform 3.x core</span><span class="chip">O3 reference app</span><span class="chip">150+ modules</span><span class="chip">FHIR R4 API</span><span class="chip">Offline sync</span></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="n">02</div>
+            <div class="name"><span class="accent" style="background:var(--teal)"></span>Clinical content</div>
+            <div class="body">
+              <p>The concept dictionaries, forms, and program-specific tooling that make the platform clinically useful the day it's turned on. Start from a known-good baseline and adapt.</p>
+              <div class="inc">INCLUDES</div>
+              <div class="chips"><span class="chip">CIEL dictionary (55K concepts)</span><span class="chip">MFE form engine</span><span class="chip">HIV/TB packages</span><span class="chip">MCH &amp; PMTCT</span></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="n">03</div>
+            <div class="name"><span class="accent" style="background:var(--yellow)"></span>Documentation</div>
+            <div class="body">
+              <p>Every pathway — from localhost to a national rollout — written down and kept current by the people doing the work. Install guides, developer reference, ministry-facing briefs, upgrade notes. Not a wiki graveyard.</p>
+              <div class="inc">INCLUDES</div>
+              <div class="chips"><span class="chip">wiki.openmrs.org</span><span class="chip">Dev reference</span><span class="chip">Impl. handbooks</span><span class="chip">Upgrade guides</span></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="n">04</div>
+            <div class="name"><span class="accent" style="background:var(--purple)"></span>OpenMRS Academy</div>
+            <div class="body">
+              <p>Before anyone installs software in the clinic, a team has to understand what a production EMR actually requires. OpenMRS Academy is where implementers, developers, businesses and health settings learn it: self-paced online, with a certification track the ecosystem now recognises as a hiring signal.</p>
+              <div class="inc">INCLUDES</div>
+              <div class="chips"><span class="chip">Implementer track</span><span class="chip">Developer track</span><span class="chip">Clinical informatics</span><span class="chip">Annual bootcamp</span></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="n">05</div>
+            <div class="name"><span class="accent" style="background:var(--orange)"></span>Community &amp; dedicated support</div>
+            <div class="body">
+              <p>Ask the forum at 02:00 and someone in another timezone is there. Need an SLA? A network of implementation partners (Mekom, IntelliSOFT, ThoughtWorks and others) offer paid support without putting you behind a vendor paywall.</p>
+              <div class="inc">INCLUDES</div>
+              <div class="chips"><span class="chip">Talk forum</span><span class="chip">Tuesday call</span><span class="chip">Slack channels</span><span class="chip">12 implementation partners</span></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="n">06</div>
+            <div class="name"><span class="accent" style="background:var(--teal)"></span>Strategic planning</div>
+            <div class="body">
+              <p>Scaling is hard. Whether it's planning for a national rollout, or building a five-year cost model, we can support your planning. We want you to avoid learning the expensive lessons yourself.</p>
+              <div class="inc">INCLUDES</div>
+              <div class="chips"><span class="chip">Readiness workshop</span><span class="chip">Architecture review</span><span class="chip">TCO modelling</span><span class="chip">Peer introductions</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="tag">DESIGN NOTES</div>
+      <div>
+        <p><b>Strengths:</b> Reads top-to-bottom like an editorial piece. Each pillar gets enough room that the "includes" chips feel substantive, not decorative. The dot reverts to a meaningful role — it's a color anchor for each pillar, consistent across the page.</p>
+        <p><b>Trade-offs:</b> Tallest of the four variations. Best when this section is the anchor of the page.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── V2 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">V2</span>
+      <h2>Numbered grid</h2>
+      <p>Six tiles in a disciplined 3×2. Big serif numeral anchors each tile, a colored stripe marks the pillar, and the bottom of every tile carries a small monospace list of what's actually shipped. Much closer to the current section's footprint but with real substance.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>V2 · Numbered grid · 1440 × desktop</span><span>openmrs.org</span></div>
+      <div class="rising">
+        <div class="tk2">
+          <div class="head">
+            <div class="eyebrow">WHAT THE COMMUNITY SHIPS</div>
+            <h3>A record for every patient ... and <em>everything it takes</em> to keep one.</h3>
+            <p>Running a medical record system takes more than software. The community builds and shares everything an implementer needs ... from a single clinic's first day to a nationwide rollout ten years in.</p>
+            <p style="margin-top:12px;"><b>Six ingredients.</b> Pick them up in the order that makes sense for your setting.</p>
+            <span style="display:block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.4px;color:var(--ash);text-transform:uppercase;">FREE TO TAKE · BETTER WHEN YOU GIVE BACK · MPL 2.0</span>
+          </div>
+
+          <div class="grid">
+            <div class="tile">
+              <div class="top"><div class="n">01</div><div class="stripe" style="background:var(--orange)"></div></div>
+              <h4>Enterprise-quality software</h4>
+              <p>A full EMR platform — patient registration, clinical workflows, pharmacy, reporting — hardened over twenty years in facilities that can't afford downtime. Offline-first where connectivity is unreliable, FHIR-native where interoperability matters, modular from the kernel up.</p>
+              <ul>
+                <li>— Platform 3.x core</li>
+                <li>— O3 reference app</li>
+                <li>— 150+ community modules</li>
+              </ul>
+            </div>
+            <div class="tile">
+              <div class="top"><div class="n">02</div><div class="stripe" style="background:var(--teal)"></div></div>
+              <h4>Clinical content</h4>
+              <p>The concept dictionaries, forms, and program-specific tooling that make the platform clinically useful the day it's turned on. Start from a known-good baseline and adapt.</p>
+              <ul>
+                <li>— CIEL dictionary, 55K concepts</li>
+                <li>— HIV / TB / MCH packages</li>
+                <li>— Maintained by clinicians</li>
+              </ul>
+            </div>
+            <div class="tile">
+              <div class="top"><div class="n">03</div><div class="stripe" style="background:var(--yellow)"></div></div>
+              <h4>Documentation</h4>
+              <p>Every pathway — from localhost to a national rollout — written down and kept current by the people doing the work. Install guides, developer reference, ministry-facing briefs, upgrade notes. Not a wiki graveyard.</p>
+              <ul>
+                <li>— Implementer handbook</li>
+                <li>— Developer reference</li>
+                <li>— Upgrade &amp; migration guides</li>
+              </ul>
+            </div>
+            <div class="tile">
+              <div class="top"><div class="n">04</div><div class="stripe" style="background:var(--purple)"></div></div>
+              <h4>OpenMRS Academy</h4>
+              <p>Before anyone installs software in the clinic, a team has to understand what a production EMR actually requires. OpenMRS Academy is where implementers, developers, businesses and health settings learn it: self-paced online, with a certification track the ecosystem now recognises as a hiring signal.</p>
+              <ul>
+                <li>— Implementer track</li>
+                <li>— Developer track</li>
+                <li>— Annual bootcamp</li>
+              </ul>
+            </div>
+            <div class="tile">
+              <div class="top"><div class="n">05</div><div class="stripe" style="background:var(--orange)"></div></div>
+              <h4>Community &amp; support</h4>
+              <p>Ask the forum at 02:00 and someone in another timezone is there. Need an SLA? A network of implementation partners (Mekom, IntelliSOFT, ThoughtWorks and others) offer paid support without putting you behind a vendor paywall.</p>
+              <ul>
+                <li>— Talk forum · Slack</li>
+                <li>— Tuesday community call</li>
+                <li>— 12 implementation partners</li>
+              </ul>
+            </div>
+            <div class="tile">
+              <div class="top"><div class="n">06</div><div class="stripe" style="background:var(--teal)"></div></div>
+              <h4>Strategic planning</h4>
+              <p>Scaling is hard. Whether it's planning for a national rollout, or building a five-year cost model, we can support your planning. We want you to avoid learning the expensive lessons yourself.</p>
+              <ul>
+                <li>— Readiness workshop</li>
+                <li>— Architecture review</li>
+                <li>— TCO modelling</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="tag">DESIGN NOTES</div>
+      <div>
+        <p><b>Strengths:</b> Matches the footprint of the current section almost exactly — drop-in replacement. The numbered serif numerals + colored stripes make each tile feel like a real "pillar" rather than a feature card. Monospace "what's shipped" list reads as an inventory, not marketing bullets.</p>
+        <p><b>Trade-offs:</b> Six tiles means each one gets less room than V1. If you want room to breathe, V1 wins.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── V3 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">V3</span>
+      <h2>Type-forward wall</h2>
+      <p>Almost no chrome. Six giant italic serif words stacked — each one a pillar. Hover expands a row in place to reveal the detail (one shown open in this preview). Closer in spirit to the brand's editorial tone than any grid.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>V3 · Type-forward wall · 1440 × desktop</span><span>openmrs.org</span></div>
+      <div class="rising">
+        <div class="tk3">
+          <div class="head">
+            <div class="l">
+              <div class="eyebrow">WHAT THE COMMUNITY SHIPS</div>
+              <h3>A record for every patient ... and <em>everything it takes</em> to keep one.</h3>
+            </div>
+            <div class="r">
+              <p style="margin:0 0 10px;">Running a medical record system takes more than software. The community builds and shares everything an implementer needs ... from a single clinic's first day to a nationwide rollout ten years in.</p>
+              <p style="margin:0 0 10px;"><b>Six ingredients.</b> Pick them up in the order that makes sense for your setting.</p>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.4px;color:var(--ash);text-transform:uppercase;">FREE TO TAKE · BETTER WHEN YOU GIVE BACK · MPL 2.0</span>
+            </div>
+          </div>
+
+          <div class="wall">
+            <div class="line">
+              <div class="n">01</div><div class="word">Software.</div>
+              <div class="hint">PLATFORM · O3 · 150+ MODULES</div>
+              <div class="reveal">
+                <div class="left">
+                  <p>A full EMR platform — patient registration, clinical workflows, pharmacy, reporting — hardened over twenty years in facilities that can't afford downtime. Offline-first where connectivity is unreliable, FHIR-native where interoperability matters, modular from the kernel up.</p>
+                </div>
+                <div class="right">
+                  <span>— Platform 3.x core + LTS channel</span>
+                  <span>— O3 reference frontend</span>
+                  <span>— 150+ community-maintained modules</span>
+                  <span>— FHIR R4 · HL7 v2 · openHIE</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="line open">
+              <div class="n">02</div><div class="word">Clinical&nbsp;content.</div>
+              <div class="hint">CIEL · FORMS · PROGRAMS</div>
+              <div class="reveal">
+                <div class="left">
+                  <p>The concept dictionaries, forms, and program-specific tooling that make the platform clinically useful the day it's turned on. Start from a known-good baseline and adapt.</p>
+                  <p>Click any other row to open it.</p>
+                </div>
+                <div class="right">
+                  <span>— CIEL dictionary (55K concepts)</span>
+                  <span>— Form engine + sample library</span>
+                  <span>— HIV / TB / MCH packages</span>
+                  <span>— Maintained by clinicians</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="line">
+              <div class="n">03</div><div class="word">Documentation.</div>
+              <div class="hint">WIKI · DEV REF · HANDBOOKS</div>
+              <div class="reveal">
+                <div class="left">
+                  <p>Every pathway — from localhost to a national rollout — written down and kept current by the people doing the work. Install guides, developer reference, ministry-facing briefs, upgrade notes. Not a wiki graveyard.</p>
+                </div>
+                <div class="right">
+                  <span>— Zero-to-running in &lt; 30 min</span>
+                  <span>— Developer reference + SDKs</span>
+                  <span>— Site-level deployment handbook</span>
+                  <span>— Version-by-version migration</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="line">
+              <div class="n">04</div><div class="word">Academy.</div>
+              <div class="hint">IMPLEMENTER · DEVELOPER · CLINICAL</div>
+              <div class="reveal">
+                <div class="left">
+                  <p>Before anyone installs software in the clinic, a team has to understand what a production EMR actually requires. OpenMRS Academy is where implementers, developers, businesses and health settings learn it: self-paced online, with a certification track the ecosystem now recognises as a hiring signal.</p>
+                </div>
+                <div class="right">
+                  <span>— 9-module implementer foundation</span>
+                  <span>— Developer track (O3 + modules)</span>
+                  <span>— Clinical informatics track</span>
+                  <span>— Annual live bootcamp</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="line">
+              <div class="n">05</div><div class="word">Community.</div>
+              <div class="hint">TALK · TUESDAY CALL · 12 PARTNERS</div>
+              <div class="reveal">
+                <div class="left">
+                  <p>Ask the forum at 02:00 and someone in another timezone is there. Need an SLA? A network of implementation partners (Mekom, IntelliSOFT, ThoughtWorks and others) offer paid support without putting you behind a vendor paywall.</p>
+                </div>
+                <div class="right">
+                  <span>— Talk forum · Slack · Tuesday call</span>
+                  <span>— 12 implementation partners</span>
+                  <span>— Community-elected board</span>
+                  <span>— Median forum reply &lt; 4h</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="line">
+              <div class="n">06</div><div class="word">Strategy.</div>
+              <div class="hint">WORKSHOPS · TCO · PEER REVIEW</div>
+              <div class="reveal">
+                <div class="left">
+                  <p>Scaling is hard. Whether it's planning for a national rollout, or building a five-year cost model, we can support your planning. We want you to avoid learning the expensive lessons yourself.</p>
+                </div>
+                <div class="right">
+                  <span>— Pre-deployment readiness workshop</span>
+                  <span>— Peer-reviewed architecture</span>
+                  <span>— 5-year TCO cost model</span>
+                  <span>— Introductions to sibling sites</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="tag">DESIGN NOTES</div>
+      <div>
+        <p><b>Strengths:</b> The most distinctive of the four — feels like OpenMRS, not like Segment or Vercel. The six one-word pillars become memorable titles people can repeat ("we ship software, content, documentation, academy, community, strategy"). Works for the brand's Fraunces-italic voice.</p>
+        <p><b>Trade-offs:</b> Demands good hover/tap interaction to fully deliver. Static printouts or screenshots only see one row open at a time. Needs JS in production; this preview fakes one open row.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── V4 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">V4</span>
+      <h2>System diagram</h2>
+      <p>A visual of the package itself. Software sits at the center; the other five pillars ring it like the logo's bodies, reinforcing the brand's own geometry. The right column carries the explanatory copy. Makes the thesis — "software is just one part" — impossible to miss.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>V4 · System diagram · 1440 × desktop</span><span>openmrs.org</span></div>
+      <div class="rising">
+        <div class="tk4">
+          <div class="head">
+            <div class="l">
+              <div class="eyebrow">WHAT THE COMMUNITY SHIPS</div>
+              <h3>A record for every patient ... and <em>everything it takes</em> to keep one.</h3>
+            </div>
+            <div class="r">
+              <p>Running a medical record system takes more than software. The community builds and shares everything an implementer needs ... from a single clinic's first day to a nationwide rollout ten years in.</p>
+              <p style="margin-top:10px;"><b>Six ingredients.</b> Pick them up in the order that makes sense for your setting.</p>
+              <span style="display:block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.4px;color:var(--ash);text-transform:uppercase;">FREE TO TAKE · BETTER WHEN YOU GIVE BACK · MPL 2.0</span>
+            </div>
+          </div>
+
+          <div class="body">
+            <div class="diagram">
+              <svg viewBox="-130 -30 760 510" preserveAspectRatio="xMidYMid meet">
+                <!-- thin orbit ring -->
+                <circle cx="250" cy="250" r="180" fill="none" stroke="rgba(14,20,20,0.12)" stroke-dasharray="3 4"/>
+
+                <!-- connection lines from center to each pillar -->
+                <g stroke="rgba(14,20,20,0.2)" stroke-width="1">
+                  <line x1="250" y1="250" x2="250" y2="70"/>
+                  <line x1="250" y1="250" x2="421" y2="194"/>
+                  <line x1="250" y1="250" x2="356" y2="396"/>
+                  <line x1="250" y1="250" x2="144" y2="396"/>
+                  <line x1="250" y1="250" x2="79" y2="194"/>
+                </g>
+
+                <!-- center: software -->
+                <circle cx="250" cy="250" r="80" fill="#fff" stroke="#0E1414" stroke-width="1.5"/>
+                <text x="250" y="244" text-anchor="middle" class="center-sub">01 · THE CORE</text>
+                <text x="250" y="272" text-anchor="middle" class="center-word">software</text>
+
+                <!-- 5 outer nodes -->
+                <!-- 02 clinical content - top (12 o'clock) -->
+                <g>
+                  <circle cx="250" cy="70" r="36" fill="#1C9B8E" stroke="#0E1414" stroke-width="1"/>
+                  <text x="250" y="68" text-anchor="middle" class="label" fill="#fff">02</text>
+                  <text x="250" y="82" text-anchor="middle" class="label" fill="#fff" style="font-size:8px">CLINICAL</text>
+                  <text x="250" y="16" text-anchor="middle" class="label">CLINICAL CONTENT</text>
+                  <text x="250" y="29" text-anchor="middle" class="label label-sub">CIEL · FORMS · PROGRAMS</text>
+                </g>
+                <!-- 03 documentation - upper right -->
+                <g>
+                  <circle cx="421" cy="194" r="36" fill="#ECB11F" stroke="#0E1414" stroke-width="1"/>
+                  <text x="421" y="192" text-anchor="middle" class="label" fill="#0E1414">03</text>
+                  <text x="421" y="206" text-anchor="middle" class="label" fill="#0E1414" style="font-size:8px">DOCS</text>
+                  <text x="469" y="192" text-anchor="start" class="label">DOCUMENTATION</text>
+                  <text x="469" y="205" text-anchor="start" class="label label-sub">WIKI · DEV REF</text>
+                </g>
+                <!-- 04 academy - lower right -->
+                <g>
+                  <circle cx="356" cy="396" r="36" fill="#5D4BA0" stroke="#0E1414" stroke-width="1"/>
+                  <text x="356" y="394" text-anchor="middle" class="label" fill="#fff">04</text>
+                  <text x="356" y="408" text-anchor="middle" class="label" fill="#fff" style="font-size:8px">ACADEMY</text>
+                  <text x="404" y="394" text-anchor="start" class="label">OPENMRS ACADEMY</text>
+                  <text x="404" y="407" text-anchor="start" class="label label-sub">TRAINING · CERT</text>
+                </g>
+                <!-- 05 community - lower left -->
+                <g>
+                  <circle cx="144" cy="396" r="36" fill="#E85D2F" stroke="#0E1414" stroke-width="1"/>
+                  <text x="144" y="394" text-anchor="middle" class="label" fill="#fff">05</text>
+                  <text x="144" y="408" text-anchor="middle" class="label" fill="#fff" style="font-size:8px">COMMUNITY</text>
+                  <text x="96" y="394" text-anchor="end" class="label">COMMUNITY &amp; SUPPORT</text>
+                  <text x="96" y="407" text-anchor="end" class="label label-sub">TALK · PARTNERS · SLA</text>
+                </g>
+                <!-- 06 strategy - upper left -->
+                <g>
+                  <circle cx="79" cy="194" r="36" fill="#1C9B8E" stroke="#0E1414" stroke-width="1"/>
+                  <text x="79" y="192" text-anchor="middle" class="label" fill="#fff">06</text>
+                  <text x="79" y="206" text-anchor="middle" class="label" fill="#fff" style="font-size:8px">STRATEGY</text>
+                  <text x="31" y="192" text-anchor="end" class="label">STRATEGIC PLANNING</text>
+                  <text x="31" y="205" text-anchor="end" class="label label-sub">TCO · READINESS</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="captions">
+              <div class="cap">
+                <div class="dot" style="background:var(--ink)"></div>
+                <div>
+                  <h4>01 · Software</h4>
+                  <p>A full EMR platform — patient registration, clinical workflows, pharmacy, reporting — hardened over twenty years in facilities that can't afford downtime. Offline-first where connectivity is unreliable, FHIR-native where interoperability matters, modular from the kernel up.</p>
+                </div>
+              </div>
+              <div class="cap">
+                <div class="dot" style="background:var(--teal)"></div>
+                <div>
+                  <h4>02 · Clinical content</h4>
+                  <p>The concept dictionaries, forms, and program-specific tooling that make the platform clinically useful the day it's turned on. Start from a known-good baseline and adapt.</p>
+                </div>
+              </div>
+              <div class="cap">
+                <div class="dot" style="background:var(--yellow)"></div>
+                <div>
+                  <h4>03 · Documentation</h4>
+                  <p>Every pathway — from localhost to a national rollout — written down and kept current by the people doing the work. Install guides, developer reference, ministry-facing briefs, upgrade notes. Not a wiki graveyard.</p>
+                </div>
+              </div>
+              <div class="cap">
+                <div class="dot" style="background:var(--purple)"></div>
+                <div>
+                  <h4>04 · Academy</h4>
+                  <p>Before anyone installs software in the clinic, a team has to understand what a production EMR actually requires. OpenMRS Academy is where implementers, developers, businesses and health settings learn it: self-paced online, with a certification track the ecosystem now recognises as a hiring signal.</p>
+                </div>
+              </div>
+              <div class="cap">
+                <div class="dot" style="background:var(--orange)"></div>
+                <div>
+                  <h4>05 · Community &amp; support</h4>
+                  <p>Ask the forum at 02:00 and someone in another timezone is there. Need an SLA? A network of implementation partners (Mekom, IntelliSOFT, ThoughtWorks and others) offer paid support without putting you behind a vendor paywall.</p>
+                </div>
+              </div>
+              <div class="cap">
+                <div class="dot" style="background:var(--teal)"></div>
+                <div>
+                  <h4>06 · Strategic planning</h4>
+                  <p>Scaling is hard. Whether it's planning for a national rollout, or building a five-year cost model, we can support your planning. We want you to avoid learning the expensive lessons yourself.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="tag">DESIGN NOTES</div>
+      <div>
+        <p><b>Strengths:</b> Most explicit about the thesis. The diagram literally shows software as one node among six, which drives the message home. Echoes the logo's own geometry (bodies around an aperture) so it feels native to the brand.</p>
+        <p><b>Trade-offs:</b> Tallest & most visually busy of the four. Requires a diagram to be built for real in production (not just a placeholder illustration).</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // V3 Type-forward wall — click to toggle open state
+  document.querySelectorAll('.tk3 .wall').forEach(wall => {
+    wall.addEventListener('click', (e) => {
+      const line = e.target.closest('.line');
+      if (!line) return;
+      const wasOpen = line.classList.contains('open');
+      wall.querySelectorAll('.line.open').forEach(l => l.classList.remove('open'));
+      if (!wasOpen) line.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>

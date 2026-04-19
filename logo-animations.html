@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMRS · Logo Motion Studies v5</title>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="240" fill="#F5F1EA"/>
+    <g transform="translate(36, 36) scale(0.7)">
+      <mask id="ap-thumb" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+        <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+        <circle cx="120" cy="120" r="76.67" fill="#000"/>
+      </mask>
+      <g mask="url(#ap-thumb)">
+        <path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/>
+        <path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/>
+        <path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/>
+        <path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/>
+      </g>
+    </g>
+  </svg>
+</template>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --orange:#E85D2F; --teal:#1C9B8E; --yellow:#ECB11F; --purple:#5D4BA0; --ink:#0E1414; --ash:#6B6B66; --cream:#F5F1EA; --bone:#FBF8F2; --rule:rgba(14,20,20,0.12); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--cream); font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+  .page { max-width: 1440px; margin: 0 auto; padding: 56px 48px 96px; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+  h1 { font-family: Fraunces, serif; font-size: 52px; line-height: 1.1; font-weight: 400; letter-spacing: -1.6px; margin: 0 0 22px; text-wrap: balance; }
+  h1 em { font-style: italic; color: var(--orange); }
+  .lede { font-size: 15px; line-height: 1.65; color: var(--ash); max-width: 780px; margin: 0 0 48px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .cell { background: var(--cream); padding: 30px 30px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .idx { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: var(--orange); font-weight: 500; }
+  .title { font-family: Fraunces, serif; font-size: 26px; font-weight: 400; letter-spacing: -0.3px; }
+  .desc { font-size: 13.5px; line-height: 1.55; color: var(--ash); max-width: 46ch; }
+
+  .stage { border-radius: 2px; height: 260px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; cursor: pointer; user-select: none; }
+  .stage.bg-cream  { background: var(--cream); }
+  .stage.bg-ink    { background: var(--ink); }
+  .stage.bg-photo1 { background: url('https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1200&q=80') center/cover; }
+  .stage.bg-photo2 { background: url('https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&q=80') center/cover; }
+  .stage.bg-teal   { background: var(--teal); }
+  .stage.bg-purple { background: var(--purple); }
+  .stage.bg-char   { background: #2A2724; }
+  .stage.bg-white  { background: #fff; }
+  .stage.bg-cream2 { background: var(--bone); }
+
+  .replay { position: absolute; top: 10px; right: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.75); background: rgba(0,0,0,0.4); padding: 4px 8px; border-radius: 2px; pointer-events: none; }
+  .stage.bg-cream .replay, .stage.bg-white .replay, .stage.bg-cream2 .replay { color: var(--ash); background: rgba(255,255,255,0.7); }
+  .stage.replaying * { animation: none !important; }
+
+  .meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ash); display: flex; gap: 16px; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--rule); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  /* ─────────── animations ─────────── */
+
+  /* 01 BREATHE — whole mark scales very gently */
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .c-breathe svg { animation: breathe 4.5s ease-in-out infinite; transform-origin: center; }
+
+  /* 02 COMPASS — bodies orbit as a single rigid ring */
+  @keyframes orbit { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+  .c-orbit .bodies { animation: orbit 16s linear infinite; transform-origin: 120px 120px; transform-box: fill-box; }
+
+  /* 03 HEARTBEAT — lub-dub rhythm. Bodies step inward on each beat.
+     Total: 1.6s. Beat 1 at 8–14%. Beat 2 at 20–26%. Long rest 26–100%. */
+  @keyframes beat-top    { 0%, 7%, 15%, 19%, 27%, 100% { transform: translateY(0); }    10%, 22% { transform: translateY(7px); } }
+  @keyframes beat-right  { 0%, 7%, 15%, 19%, 27%, 100% { transform: translateX(0); }    10%, 22% { transform: translateX(-7px); } }
+  @keyframes beat-bottom { 0%, 7%, 15%, 19%, 27%, 100% { transform: translateY(0); }    10%, 22% { transform: translateY(-7px); } }
+  @keyframes beat-left   { 0%, 7%, 15%, 19%, 27%, 100% { transform: translateX(0); }    10%, 22% { transform: translateX(7px); } }
+  .c-heartbeat .body-top    { animation: beat-top    1.6s ease-in-out infinite; }
+  .c-heartbeat .body-right  { animation: beat-right  1.6s ease-in-out infinite; }
+  .c-heartbeat .body-bottom { animation: beat-bottom 1.6s ease-in-out infinite; }
+  .c-heartbeat .body-left   { animation: beat-left   1.6s ease-in-out infinite; }
+  /* Subtle brightness with each beat for extra life */
+  @keyframes beat-glow { 0%, 7%, 15%, 19%, 27%, 100% { filter: brightness(1); } 10%, 22% { filter: brightness(1.15); } }
+  .c-heartbeat svg { animation: beat-glow 1.6s ease-in-out infinite; }
+
+  /* 04 HANDSHAKE — orange and teal give a tiny squeeze toward each other.
+     Other two hold still. Microinteraction. */
+  @keyframes hs-top   { 0%, 20%, 70%, 100% { transform: translate(0, 0); }    40%, 55% { transform: translate(5px, 5px); } }
+  @keyframes hs-right { 0%, 20%, 70%, 100% { transform: translate(0, 0); }    40%, 55% { transform: translate(-5px, -5px); } }
+  .c-handshake .body-top   { animation: hs-top   3s ease-in-out infinite; }
+  .c-handshake .body-right { animation: hs-right 3s ease-in-out infinite; }
+
+  /* 05 ROLL CALL — bodies light in order: orange, teal, yellow, purple. Each holds ~18%. */
+  @keyframes roll-o { 0%, 100% { opacity: 0.28; } 2%, 22% { opacity: 1; } }
+  @keyframes roll-t { 0%, 100% { opacity: 0.28; } 27%, 47% { opacity: 1; } }
+  @keyframes roll-y { 0%, 100% { opacity: 0.28; } 52%, 72% { opacity: 1; } }
+  @keyframes roll-p { 0%, 100% { opacity: 0.28; } 77%, 97% { opacity: 1; } }
+  .c-rollcall .body-top    { animation: roll-o 6s linear infinite; }
+  .c-rollcall .body-right  { animation: roll-t 6s linear infinite; }
+  .c-rollcall .body-bottom { animation: roll-y 6s linear infinite; }
+  .c-rollcall .body-left   { animation: roll-p 6s linear infinite; }
+
+  /* 06 RIPPLE — a soft ring emanates from the aperture edge outward */
+  @keyframes ripple-out {
+    0%   { transform: scale(1);   opacity: 0.55; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  .c-ripple .ripple {
+    position: absolute; top: 50%; left: 50%;
+    width: 130px; height: 130px; margin: -65px 0 0 -65px;
+    border-radius: 50%; border: 2px solid rgba(28,155,142,0.8);
+    transform: scale(1); opacity: 0;
+    animation: ripple-out 2.8s cubic-bezier(.2,.6,.2,1) infinite;
+    pointer-events: none;
+  }
+  .c-ripple .ripple.r2 { animation-delay: 1.4s; }
+  .c-ripple .stage.bg-ink .ripple { border-color: rgba(255,255,255,0.6); }
+
+  /* 07 HOLD — bodies squeeze inward in unison on a beat, then release */
+  @keyframes hold-top    { 0%, 15%, 55%, 100% { transform: translateY(0); } 30%, 45% { transform: translateY(6px); } }
+  @keyframes hold-right  { 0%, 15%, 55%, 100% { transform: translateX(0); } 30%, 45% { transform: translateX(-6px); } }
+  @keyframes hold-bottom { 0%, 15%, 55%, 100% { transform: translateY(0); } 30%, 45% { transform: translateY(-6px); } }
+  @keyframes hold-left   { 0%, 15%, 55%, 100% { transform: translateX(0); } 30%, 45% { transform: translateX(6px); } }
+  .c-hold .body-top    { animation: hold-top    3.5s cubic-bezier(.5,.0,.2,1) infinite; }
+  .c-hold .body-right  { animation: hold-right  3.5s cubic-bezier(.5,.0,.2,1) infinite; }
+  .c-hold .body-bottom { animation: hold-bottom 3.5s cubic-bezier(.5,.0,.2,1) infinite; }
+  .c-hold .body-left   { animation: hold-left   3.5s cubic-bezier(.5,.0,.2,1) infinite; }
+
+  /* 08 SUNRISE — bodies rise out of a horizon line at center, settle into place.
+     Each body starts clipped to ~center line and scales up to full.
+     We fake by scaling bodies from y=120 origin. */
+  @keyframes sunrise-top    { 0% { transform: scaleY(0.02); } 60%, 100% { transform: scaleY(1); } }
+  @keyframes sunrise-right  { 0% { transform: scaleX(0.02); } 60%, 100% { transform: scaleX(1); } }
+  @keyframes sunrise-bottom { 0% { transform: scaleY(0.02); } 60%, 100% { transform: scaleY(1); } }
+  @keyframes sunrise-left   { 0% { transform: scaleX(0.02); } 60%, 100% { transform: scaleX(1); } }
+  .c-sunrise .body-top    { transform-origin: 120px 120px; transform-box: fill-box; animation: sunrise-top    2.4s cubic-bezier(.3,.7,.3,1) 0.0s both; }
+  .c-sunrise .body-right  { transform-origin: 120px 120px; transform-box: fill-box; animation: sunrise-right  2.4s cubic-bezier(.3,.7,.3,1) 0.15s both; }
+  .c-sunrise .body-bottom { transform-origin: 120px 120px; transform-box: fill-box; animation: sunrise-bottom 2.4s cubic-bezier(.3,.7,.3,1) 0.3s both; }
+  .c-sunrise .body-left   { transform-origin: 120px 120px; transform-box: fill-box; animation: sunrise-left   2.4s cubic-bezier(.3,.7,.3,1) 0.45s both; }
+  /* A fading horizon line */
+  .c-sunrise .horizon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 180px; height: 1px; background: rgba(14,20,20,0.25);
+    animation: horizon-fade 2.4s ease-out both;
+  }
+  .c-sunrise .stage.bg-cream2 ~ .horizon, .c-sunrise .horizon { background: rgba(14,20,20,0.2); }
+  @keyframes horizon-fade { 0%, 40% { opacity: 1; width: 180px; } 100% { opacity: 0; width: 20px; } }
+
+</style>
+</head>
+<body>
+
+<!-- shared mask -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="aperture" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+      <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+      <circle cx="120" cy="120" r="76.67" fill="#000"/>
+    </mask>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="kicker">Logo motion · v5 · eight revised concepts</div>
+  <h1>Eight concepts, <em>tuned to the themes.</em></h1>
+  <p class="lede">This revision keeps the three that worked (Breathe, Compass, Heartbeat) and adds five new ones that lean harder on what the mark actually means — a cross for care, four figures for community, a warm and rounded silhouette, and a transparent aperture that belongs to whatever background it's placed on. Each tile uses a different background so the aperture proves its work. Click to replay.</p>
+
+  <div class="grid">
+
+    <!-- 01 BREATHE -->
+    <div class="cell">
+      <div><div class="idx">01 / BREATHE</div><div class="title">One shared breath</div></div>
+      <div class="stage bg-cream c-breathe"><span class="replay">↻ replay</span>
+        <svg viewBox="0 0 240 240" width="200" height="200">
+          <g mask="url(#aperture)">
+            <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+            <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+            <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+            <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">A barely-perceptible inhale and exhale of the whole mark. The always-on default — alive without calling attention to itself.</div>
+      <div class="meta"><span><b>Where</b> default everywhere</span><span><b>Loop</b> 4.5s</span></div>
+    </div>
+
+    <!-- 02 COMPASS -->
+    <div class="cell">
+      <div><div class="idx">02 / COMPASS</div><div class="title">Slowly turning</div></div>
+      <div class="stage bg-cream2 c-orbit"><span class="replay">↻ replay</span>
+        <svg viewBox="0 0 240 240" width="200" height="200">
+          <g mask="url(#aperture)">
+            <g class="bodies" style="transform-origin: 120px 120px;">
+              <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+              <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+              <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+              <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">The community rotates as one rigid ring — but the aperture (the window onto the patient) stays fixed. The community turns; what they hold space for does not.</div>
+      <div class="meta"><span><b>Where</b> loading, background flourish</span><span><b>Loop</b> 16s</span></div>
+    </div>
+
+    <!-- 03 HEARTBEAT -->
+    <div class="cell">
+      <div><div class="idx">03 / HEARTBEAT</div><div class="title">Lub-dub</div></div>
+      <div class="stage bg-ink c-heartbeat"><span class="replay">↻ replay</span>
+        <svg viewBox="0 0 240 240" width="200" height="200">
+          <g mask="url(#aperture)">
+            <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+            <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+            <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+            <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">Two quick beats (lub-dub ~200ms apart), long pause, repeat. The four bodies pulse inward on each beat and the whole mark glows slightly. A clinical rhythm; a living logo.</div>
+      <div class="meta"><span><b>Where</b> status "system healthy", monitoring</span><span><b>Loop</b> 1.6s</span></div>
+    </div>
+
+    <!-- 04 HANDSHAKE -->
+    <div class="cell">
+      <div><div class="idx">04 / HANDSHAKE</div><div class="title">A tiny agreement</div></div>
+      <div class="stage bg-white c-handshake"><span class="replay">↻ replay</span>
+        <svg viewBox="0 0 240 240" width="200" height="200">
+          <g mask="url(#aperture)">
+            <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+            <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+            <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+            <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">Two adjacent bodies (orange and teal) lean toward each other and squeeze briefly, then release. The other two hold still. A pact, a merge, an approval — the smallest possible expression of "we agree."</div>
+      <div class="meta"><span><b>Where</b> PR merged, contract signed</span><span><b>Loop</b> 3s</span></div>
+    </div>
+
+    <!-- 05 ROLL CALL -->
+    <div class="cell">
+      <div><div class="idx">05 / ROLL CALL</div><div class="title">Everyone's here</div></div>
+      <div class="stage bg-char c-rollcall"><span class="replay">↻ replay</span>
+        <svg viewBox="0 0 240 240" width="200" height="200">
+          <g mask="url(#aperture)">
+            <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+            <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+            <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+            <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">Each body dims, then brightens in sequence — orange, teal, yellow, purple — like names being called at the start of a meeting. Deliberate, counted. Quorum achieved.</div>
+      <div class="meta"><span><b>Where</b> contributor lists, community pages</span><span><b>Loop</b> 6s</span></div>
+    </div>
+
+    <!-- 06 RIPPLE -->
+    <div class="cell">
+      <div><div class="idx">06 / RIPPLE</div><div class="title">Something passed through</div></div>
+      <div class="stage bg-ink c-ripple"><span class="replay">↻ replay</span>
+        <div class="ripple"></div>
+        <div class="ripple r2"></div>
+        <svg viewBox="0 0 240 240" width="200" height="200" style="position: relative; z-index: 2;">
+          <g mask="url(#aperture)">
+            <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+            <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+            <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+            <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">A soft ring expands outward from the aperture and fades. The window quietly announces that something moved through it — a record saved, a sync completed, a message sent. Acknowledgment without noise.</div>
+      <div class="meta"><span><b>Where</b> save confirmations, sync events</span><span><b>Loop</b> 2.8s</span></div>
+    </div>
+
+    <!-- 07 HOLD -->
+    <div class="cell">
+      <div><div class="idx">07 / HOLD</div><div class="title">We have this</div></div>
+      <div class="stage bg-photo2 c-hold"><span class="replay">↻ replay</span>
+        <svg viewBox="0 0 240 240" width="200" height="200">
+          <g mask="url(#aperture)">
+            <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+            <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+            <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+            <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">All four bodies tighten inward together, hold for a beat, then release. Tactile. A unison squeeze — the community closing around the record. "Got it. We have this."</div>
+      <div class="meta"><span><b>Where</b> chart saved, form submitted</span><span><b>Loop</b> 3.5s</span></div>
+    </div>
+
+    <!-- 08 SUNRISE -->
+    <div class="cell">
+      <div><div class="idx">08 / SUNRISE</div><div class="title">First light</div></div>
+      <div class="stage bg-photo1 c-sunrise"><span class="replay">↻ replay</span>
+        <div class="horizon"></div>
+        <svg viewBox="0 0 240 240" width="200" height="200" style="position: relative; z-index: 2;">
+          <g mask="url(#aperture)">
+            <g class="body-top"><path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/></g>
+            <g class="body-right"><path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/></g>
+            <g class="body-bottom"><path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/></g>
+            <g class="body-left"><path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="desc">The mark rises out of a thin horizon line — bodies scale up from a single pixel at center and settle into place, the horizon fading as they arrive. For first-launch moments: a new clinic going live, a fresh install, dawn.</div>
+      <div class="meta"><span><b>Where</b> first install, implementation launch</span><span><b>Plays</b> 2.4s, once</span></div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 48px; padding: 28px 32px; background: var(--bone); border-left: 3px solid var(--orange); display: grid; grid-template-columns: 1fr 2.2fr; gap: 32px;">
+    <div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--orange); text-transform: uppercase; margin-bottom: 8px;">→ Picks</div>
+      <h3 style="font-family: Fraunces, serif; font-size: 22px; font-weight: 400; margin: 0; letter-spacing: -0.3px;">If I had to choose three.</h3>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.6; color: var(--ash);">
+      <p style="margin: 0 0 10px;"><b style="color: var(--ink);">Breathe</b> as the default everywhere — nav, footer, favicon, product chrome. Alive but invisible. The one that earns its keep by never being noticed.</p>
+      <p style="margin: 0 0 10px;"><b style="color: var(--ink);">Heartbeat</b> on status indicators, monitoring dashboards, "system healthy" signals. Ties the identity directly to the clinical domain — medicine has a pulse, and so does OpenMRS.</p>
+      <p style="margin: 0;"><b style="color: var(--ink);">Handshake</b> for community moments — a PR merged, a new contributor joins, an implementation goes live. The open-source ethic of OpenMRS, compressed into a two-second squeeze.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.stage').forEach(stage => {
+    stage.addEventListener('click', () => {
+      stage.classList.add('replaying');
+      void stage.offsetWidth;
+      stage.classList.remove('replaying');
+    });
+  });
+</script>
+</body>
+</html>

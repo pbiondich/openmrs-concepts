@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMRS Logo — Transparent Aperture</title>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="240" fill="#F5F1EA"/>
+    <g transform="translate(36, 36) scale(0.7)">
+      <mask id="ap-thumb" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+        <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+        <circle cx="120" cy="120" r="76.67" fill="#000"/>
+      </mask>
+      <g mask="url(#ap-thumb)">
+        <path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/>
+        <path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/>
+        <path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/>
+        <path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/>
+      </g>
+    </g>
+  </svg>
+</template>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0E1414; --ash:#6B6B66; --cream:#F5F1EA; --rule:rgba(14,20,20,0.12); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--cream); font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 64px 48px 96px; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #E85D2F; }
+  h1 { font-family: Fraunces, serif; font-size: 48px; font-weight: 400; line-height: 1.1; letter-spacing: -1.4px; margin: 14px 0 16px; text-wrap: balance; }
+  h1 em { font-style: italic; color: #1C9B8E; }
+  .lede { font-size: 15px; line-height: 1.6; color: var(--ash); max-width: 720px; margin: 0 0 40px; }
+  h2 { font-family: Fraunces, serif; font-weight: 400; font-size: 26px; letter-spacing: -0.3px; margin: 56px 0 18px; }
+  p.body { font-size: 14px; line-height: 1.6; color: var(--ash); max-width: 680px; margin: 0 0 24px; }
+  .row { display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-end; }
+  .label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ash); font-family: 'JetBrains Mono', monospace; margin-top: 10px; }
+  .demo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .demo { border-radius: 6px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .demo svg { width: 60%; height: 60%; }
+  .demo-label { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--ash); }
+  .caption { font-size: 13.5px; color: var(--ash); line-height: 1.55; }
+  .caption b { color: var(--ink); font-weight: 600; }
+
+  .checker { background:
+    conic-gradient(#e8e4dc 25%, #d8d4cc 0 50%, #e8e4dc 0 75%, #d8d4cc 0) 0 0 / 24px 24px; }
+  .photo-1 { background: url('https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1200&q=80') center/cover; }
+  .photo-2 { background: url('https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&q=80') center/cover; }
+
+  .swatch-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px; }
+  .swatch { aspect-ratio: 2.4; border-radius: 6px; display: flex; align-items: flex-end; padding: 10px 12px; color: rgba(255,255,255,0.9); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.2px; }
+
+  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 32px 0 8px; }
+  .theme { background: #FBF8F2; padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 16px; }
+  .theme .hero { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .theme .hero .mark-wrap { position: relative; width: 170px; height: 170px; }
+  .theme .hero svg { width: 100%; height: 100%; position: relative; z-index: 2; display: block; }
+  .theme .k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 1.5px; color: #1C9B8E; text-transform: uppercase; }
+  .theme h3 { font-family: Fraunces, serif; font-size: 23px; font-weight: 400; margin: 0; letter-spacing: -0.3px; line-height: 1.18; }
+  .theme p { font-size: 13.5px; line-height: 1.6; color: var(--ash); margin: 0; }
+
+  /* theme 1 — cross bars behind the SVG, sized to match */
+  .theme-cross .hero .mark-wrap::before,
+  .theme-cross .hero .mark-wrap::after { content: ''; position: absolute; background: rgba(14,20,20,0.07); border-radius: 3px; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .theme-cross .hero .mark-wrap::before { width: 170px; height: 48px; }
+  .theme-cross .hero .mark-wrap::after { width: 48px; height: 170px; }
+
+  /* theme 2 — dashed head circles placed on each body's cap */
+  .theme-people .hero .mark-wrap .fig { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 1.5px dashed var(--ink); z-index: 3; background: transparent; }
+  /* Mark viewBox is 240×240, displayed at 170×170 → 170/240 ≈ 0.708.
+     Each cap sits ~23.7 units from its edge (center y or x = 23.7, i.e. 120 from opp edge = 216.3).
+     23.7/240 ≈ 9.9%. So heads sit ~10% from each edge, centered on the other axis. */
+  .theme-people .hero .mark-wrap .fig.a { top: 10%;    left: 50%; transform: translate(-50%, -50%); }  /* orange, top */
+  .theme-people .hero .mark-wrap .fig.b { top: 50%;    right: 10%; transform: translate(50%, -50%); }  /* teal, right */
+  .theme-people .hero .mark-wrap .fig.c { bottom: 10%; left: 50%; transform: translate(-50%, 50%); }   /* yellow, bottom */
+  .theme-people .hero .mark-wrap .fig.d { top: 50%;    left: 10%; transform: translate(-50%, -50%); }  /* purple, left */
+
+  /* theme 3 — dashed rounded-corner ring behind the SVG */
+  .theme-round .hero .mark-wrap::before { content: ''; position: absolute; inset: 0; border: 1.5px dashed rgba(14,20,20,0.25); border-radius: 24px; z-index: 1; }
+
+  .callout { padding: 24px 28px; background: #fff; border: 1px solid var(--rule); border-left: 3px solid #1C9B8E; display: grid; grid-template-columns: 1fr 2fr; gap: 32px; margin: 32px 0; }
+  .callout h3 { font-family: Fraunces, serif; font-size: 22px; font-weight: 400; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .callout .k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 1.5px; color: #1C9B8E; text-transform: uppercase; margin-bottom: 8px; }
+  .callout p { font-size: 13.5px; line-height: 1.6; color: var(--ash); margin: 0 0 10px; }
+</style>
+</head>
+<body>
+
+<!-- LOGO SYMBOL — transparent aperture center.
+     The center "circle" is NOT a white disc — it's a knocked-out hole
+     achieved with an SVG mask. The body group renders everywhere except
+     the masked circle, so whatever is behind the logo shows through. -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Mask: white = visible, black = knocked out.
+         White rect covers everything; black circle punches the hole. -->
+    <mask id="aperture" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+      <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+      <circle cx="120" cy="120" r="76.67" fill="#000"/>
+    </mask>
+    <symbol id="mark" viewBox="0 0 240 240">
+      <g mask="url(#aperture)">
+        <path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/>
+        <path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/>
+        <path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/>
+        <path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="kicker">OpenMRS identity · The mark</div>
+  <h1>The OpenMRS logo, <em>read closely.</em></h1>
+  <p class="lede">The OpenMRS mark is a four-color ring of interlocking forms built around an open center. It's been the face of the project for years — on clinics, repos, conferences, training manuals — and it carries the full story of what OpenMRS is in a single glyph. This page breaks down what's encoded in the geometry, how the mark locks up with the wordmark, and how it behaves across the environments where it actually lives.</p>
+
+  <h2>What's inside the mark</h2>
+  <p class="body">Three themes are structurally encoded in the geometry. None of them are decoration — each one is load-bearing, and you can't remove it without breaking the read.</p>
+
+  <div class="themes">
+    <div class="theme theme-cross">
+      <div class="hero">
+        <div class="mark-wrap"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      </div>
+      <div class="k">Theme 01 · The cross</div>
+      <h3>Health, instantly legible.</h3>
+      <p>Four arms meeting at a center read as a medical cross from across a room — the universal signal for care. The mark earns the association without using the Red Cross emblem itself, which is legally protected. An implementer can hang this above a clinic door and no one mistakes what's inside.</p>
+    </div>
+
+    <div class="theme theme-people">
+      <div class="hero">
+        <div class="mark-wrap">
+          <svg viewBox="0 0 240 240"><use href="#mark"/></svg>
+          <div class="fig a"></div><div class="fig b"></div><div class="fig c"></div><div class="fig d"></div>
+        </div>
+      </div>
+      <div class="k">Theme 02 · Four figures, holding</div>
+      <h3>A community, not a product.</h3>
+      <p>Look again and the four arms resolve into four figures — heads at the cardinal points, bodies overlapping where they meet. They're holding hands, holding space, holding a patient between them. It takes all four; remove one and the ring collapses. The software only stands when the community stands with it.</p>
+    </div>
+
+    <div class="theme theme-round">
+      <div class="hero">
+        <div class="mark-wrap"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      </div>
+      <div class="k">Theme 03 · Every edge rounded</div>
+      <h3>Warm, supportive, soft.</h3>
+      <p>Nothing in the mark is sharp. Every terminal is a rounded cap; every overlap is a continuous curve. This is the grammar of care — medicine delivered by hands, not blades. It signals that the software it represents is approachable, forgiving, and built around people rather than process.</p>
+    </div>
+  </div>
+
+  <h2>Full lockup</h2>
+  <div class="row" style="align-items: center; padding: 48px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; margin-top: 16px;">
+    <svg viewBox="0 0 240 240" width="220" height="220"><use href="#mark"/></svg>
+    <div style="font-family: 'Helvetica Neue', Arial, sans-serif; text-align: center;">
+      <div style="font-size: 78px; letter-spacing: -1px; line-height: 1;">
+        <span style="font-weight: 400;">Open</span><span style="font-weight: 500;">MRS</span>
+      </div>
+      <div style="font-size: 19px; letter-spacing: 4px; color: var(--ink); margin-top: 8px;">MEDICAL RECORD SYSTEM</div>
+    </div>
+  </div>
+
+  <h2>Sizes</h2>
+  <div class="row" style="gap: 48px; align-items: end;">
+    <div><svg viewBox="0 0 240 240" width="24" height="24"><use href="#mark"/></svg><div class="demo-label">24</div></div>
+    <div><svg viewBox="0 0 240 240" width="40" height="40"><use href="#mark"/></svg><div class="demo-label">40</div></div>
+    <div><svg viewBox="0 0 240 240" width="64" height="64"><use href="#mark"/></svg><div class="demo-label">64</div></div>
+    <div><svg viewBox="0 0 240 240" width="120" height="120"><use href="#mark"/></svg><div class="demo-label">120</div></div>
+    <div><svg viewBox="0 0 240 240" width="200" height="200"><use href="#mark"/></svg><div class="demo-label">200</div></div>
+  </div>
+
+  <h2>Palette</h2>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#E85D2F">#E85D2F · TOP</div>
+    <div class="swatch" style="background:#1C9B8E">#1C9B8E · RIGHT</div>
+    <div class="swatch" style="background:#ECB11F; color: rgba(14,20,20,0.8)">#ECB11F · BOTTOM</div>
+    <div class="swatch" style="background:#5D4BA0">#5D4BA0 · LEFT</div>
+  </div>
+
+  <h2>The mark, on different grounds</h2>
+  <p class="body">The center of the mark is not a painted-on white disc — it's a true aperture. Whatever sits behind the logo shows through: a dark page gives a dark center, a photo of a clinic lets the clinic itself become what the community is holding space for. Every instance below uses the identical SVG symbol; the only thing changing is what sits behind it.</p>
+
+  <div class="demo-grid">
+    <div>
+      <div class="demo" style="background: #F5F1EA;"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">Cream · brand canvas</div>
+    </div>
+    <div>
+      <div class="demo" style="background: #0E1414;"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">Ink · dark hero</div>
+    </div>
+    <div>
+      <div class="demo" style="background: #ffffff; border: 1px solid var(--rule);"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">White · print / docs</div>
+    </div>
+    <div>
+      <div class="demo" style="background: #1C9B8E;"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">Teal · brand accent</div>
+    </div>
+    <div>
+      <div class="demo" style="background: #5D4BA0;"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">Purple · brand accent</div>
+    </div>
+    <div>
+      <div class="demo photo-1"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">Photo · Kakamega, KE</div>
+    </div>
+    <div>
+      <div class="demo photo-2"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">Photo · Maternity ward</div>
+    </div>
+    <div>
+      <div class="demo checker"><svg viewBox="0 0 240 240"><use href="#mark"/></svg></div>
+      <div class="demo-label">Proof · transparency</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

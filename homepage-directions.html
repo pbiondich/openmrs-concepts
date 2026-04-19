@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMRS · Homepage Directions v2</title>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="240" fill="#F5F1EA"/>
+    <g transform="translate(36, 36) scale(0.7)">
+      <mask id="ap-thumb" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+        <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+        <circle cx="120" cy="120" r="76.67" fill="#000"/>
+      </mask>
+      <g mask="url(#ap-thumb)">
+        <path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/>
+        <path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/>
+        <path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/>
+        <path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/>
+      </g>
+    </g>
+  </svg>
+</template>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E85D2F; --teal: #1C9B8E; --yellow: #ECB11F; --purple: #5D4BA0;
+    --ink: #0E1414; --ash: #6B6B66; --cream: #F5F1EA; --bone: #FBF8F2;
+    --rule: rgba(14,20,20,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #E8E4DC; font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+  .page-wrap { padding: 48px 40px 96px; }
+  .intro { max-width: 820px; margin: 0 auto 48px; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+  .intro h1 { font-family: Fraunces, serif; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -1.4px; margin: 0 0 18px; }
+  .intro p { font-size: 15px; line-height: 1.6; color: var(--ash); margin: 0; }
+
+  .section { max-width: 1520px; margin: 0 auto 56px; }
+  .section-head { display: flex; gap: 24px; align-items: baseline; margin-bottom: 20px; padding: 0 12px; }
+  .section-head .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); }
+  .section-head h2 { font-family: Fraunces, serif; font-size: 26px; font-weight: 400; margin: 0; letter-spacing: -0.3px; }
+  .section-head p { font-size: 13.5px; color: var(--ash); margin: 0; max-width: 620px; line-height: 1.55; }
+
+  .artboard {
+    width: 1440px; margin: 0 auto; background: #fff; box-shadow: 0 30px 80px -40px rgba(0,0,0,0.25);
+    border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
+  }
+  .artboard-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--ash); padding: 12px 16px;
+    border-bottom: 1px solid var(--rule); background: var(--bone);
+    display: flex; justify-content: space-between;
+  }
+
+  /* logo helper */
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo svg { display: block; }
+  .logo .wm { font-family: Inter, sans-serif; font-size: 19px; letter-spacing: -0.3px; }
+  .logo .wm b { font-weight: 600; }
+
+  /* ─── DIRECTION 01 — RISING ─── */
+  .d1 { font-family: Inter, sans-serif; color: var(--ink); background: #F4EFE6; }
+  .d1 .nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 56px; }
+  .d1 .nav-links { display: flex; gap: 28px; font-size: 13.5px; color: var(--ink); }
+  .d1 .nav-cta { background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .d1 .hero { padding: 48px 56px 72px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: end; }
+  .d1 .hero h1 {
+    font-family: Fraunces, serif; font-size: 104px; line-height: 0.92;
+    letter-spacing: -3px; font-weight: 400; margin: 0 0 28px;
+  }
+  .d1 .hero h1 em { font-style: italic; color: var(--teal); }
+  .d1 .hero .meta-row { display: flex; gap: 32px; font-size: 13px; color: var(--ash); border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 32px; }
+  .d1 .hero .meta-row b { color: var(--ink); font-family: Fraunces, serif; font-size: 28px; font-weight: 500; display: block; }
+  .d1 .hero-rhs p { font-size: 15px; line-height: 1.6; color: #2A2A28; margin: 0 0 20px; max-width: 34ch; }
+  .d1 .hero-rhs .link-row a { display: block; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 13.5px; text-decoration: none; color: var(--ink); }
+  .d1 .hero-rhs .link-row a::after { content: '↗'; float: right; color: var(--ash); }
+  .d1 .photo {
+    height: 340px; margin: 0 56px; background: linear-gradient(120deg, #2a4a48, #1C9B8E 60%);
+    border-radius: 4px; position: relative; overflow: hidden;
+  }
+  .d1 .photo::after { content: 'clinic photography'; position: absolute; bottom: 16px; right: 20px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: rgba(255,255,255,0.6); text-transform: uppercase; }
+  .d1 .stat-belt { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); margin: 56px 56px 0; }
+  .d1 .stat { padding: 32px 0 28px; border-right: 1px solid var(--rule); }
+  .d1 .stat:last-child { border-right: none; }
+  .d1 .stat .n { font-family: Fraunces, serif; font-size: 44px; letter-spacing: -1.5px; line-height: 1; }
+  .d1 .stat .l { font-size: 12px; color: var(--ash); margin-top: 10px; text-transform: uppercase; letter-spacing: 1.2px; }
+  .d1 .modules { padding: 72px 56px; }
+  .d1 .modules h3 { font-family: Fraunces, serif; font-size: 36px; font-weight: 400; letter-spacing: -0.8px; margin: 0 0 32px; }
+  .d1 .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .d1 .module { background: #F4EFE6; padding: 28px 24px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+  .d1 .module .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .d1 .module h4 { font-family: Fraunces, serif; font-size: 22px; font-weight: 400; margin: 14px 0 6px; letter-spacing: -0.2px; }
+  .d1 .module p { font-size: 13px; color: var(--ash); margin: 0; line-height: 1.5; }
+  .d1 .pact { margin: 72px 56px 0; padding: 40px 0 48px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+  .d1 .pact .lhs .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 14px; }
+  .d1 .pact .lhs h3 { font-family: Fraunces, serif; font-size: 40px; line-height: 1.05; font-weight: 400; letter-spacing: -0.8px; margin: 0 0 18px; }
+  .d1 .pact .lhs h3 em { font-style: italic; color: var(--teal); }
+  .d1 .pact .lhs p { font-size: 14px; line-height: 1.6; color: #2A2A28; margin: 0 0 14px; max-width: 42ch; }
+  .d1 .pact .rhs { display: flex; flex-direction: column; gap: 14px; }
+  .d1 .pact .prow { display: grid; grid-template-columns: 32px 1fr; gap: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+  .d1 .pact .prow:last-of-type { border-bottom: none; }
+  .d1 .pact .prow .n { font-family: Fraunces, serif; font-size: 22px; color: var(--ink); line-height: 1.1; }
+  .d1 .pact .prow h4 { font-family: Fraunces, serif; font-size: 19px; font-weight: 500; margin: 0 0 4px; letter-spacing: -0.2px; }
+  .d1 .pact .prow p { font-size: 13.5px; color: var(--ash); margin: 0; line-height: 1.5; }
+  .d1 .pact .sign { margin-top: 8px; display: flex; gap: 14px; align-items: center; font-size: 13px; color: var(--ash); }
+  .d1 .pact .sign a.signbtn { background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 500; font-size: 13.5px; text-decoration: none; }
+  .d1 .pact .sign a.signlink { color: var(--ink); text-decoration: underline; }
+
+  /* ─── DIRECTION 02 — MOSAIC ─── */
+  .d2 { font-family: Inter, sans-serif; background: var(--purple); color: #fff; }
+  .d2 .nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 40px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .d2 .nav-links { display: flex; gap: 26px; font-size: 13px; color: rgba(255,255,255,0.85); }
+  .d2 .nav .logo .wm { color: #fff; }
+  .d2 .nav-cta { background: #fff; color: var(--purple); padding: 9px 16px; border-radius: 4px; font-size: 12.5px; font-weight: 600; }
+  .d2 .hero-mosaic { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 180px; gap: 2px; background: rgba(255,255,255,0.1); padding: 2px; }
+  .d2 .tile { padding: 26px; overflow: hidden; position: relative; }
+  .d2 .tile-title { grid-column: span 3; grid-row: span 2; background: var(--purple); display: flex; flex-direction: column; justify-content: flex-end; }
+  .d2 .tile-title h1 { font-family: Fraunces, serif; font-size: 82px; line-height: 0.95; font-weight: 400; letter-spacing: -2px; margin: 0 0 18px; color: #fff; }
+  .d2 .tile-title p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.5; max-width: 36ch; margin: 0; }
+  .d2 .tile-stat { background: var(--orange); display: flex; flex-direction: column; justify-content: flex-end; }
+  .d2 .tile-stat .n { font-family: Fraunces, serif; font-size: 72px; line-height: 0.9; letter-spacing: -2px; color: #fff; }
+  .d2 .tile-stat .l { font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-top: 8px; }
+  .d2 .tile-stat.teal { background: var(--teal); }
+  .d2 .tile-stat.yellow { background: var(--yellow); color: var(--ink); }
+  .d2 .tile-stat.yellow .n { color: var(--ink); }
+  .d2 .tile-stat.yellow .l { color: rgba(14,20,20,0.7); }
+  .d2 .tile-photo { grid-column: span 3; background: linear-gradient(135deg, #2b2350, #5D4BA0 70%); display: flex; align-items: flex-end; padding: 26px; }
+  .d2 .tile-photo span { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 1.5px; color: rgba(255,255,255,0.6); text-transform: uppercase; }
+  .d2 .tile-quote { grid-column: span 3; grid-row: span 2; background: #201A3E; display: flex; flex-direction: column; justify-content: space-between; }
+  .d2 .tile-quote p { font-family: Fraunces, serif; font-style: italic; font-size: 28px; line-height: 1.25; font-weight: 400; margin: 0; color: #fff; max-width: 32ch; }
+  .d2 .tile-quote .src { font-size: 12px; color: rgba(255,255,255,0.65); }
+  .d2 .tile-cta { background: var(--cream); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; }
+  .d2 .tile-cta h3 { font-family: Fraunces, serif; font-size: 26px; font-weight: 400; letter-spacing: -0.3px; margin: 0 0 8px; }
+  .d2 .tile-cta p { font-size: 13px; color: var(--ash); margin: 0; line-height: 1.45; }
+  .d2 .tile-cta .go { font-size: 13px; font-weight: 600; color: var(--purple); }
+  .d2 .modules-row { background: var(--cream); color: var(--ink); padding: 56px 40px; }
+  .d2 .modules-row h3 { font-family: Fraunces, serif; font-size: 32px; font-weight: 400; margin: 0 0 24px; letter-spacing: -0.5px; }
+  .d2 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .d2 .chip { padding: 8px 14px; border: 1px solid var(--rule); font-size: 12.5px; color: var(--ink); background: #fff; border-radius: 999px; }
+
+  /* ─── DIRECTION 03 — LIVE ─── */
+  .d3 { font-family: Inter, sans-serif; background: var(--ink); color: #fff; }
+  .d3 .nav-wrap { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .d3 .nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; }
+  .d3 .nav-links { display: flex; gap: 28px; font-size: 13.5px; color: rgba(255,255,255,0.75); position: relative; }
+  .d3 .nav-links a { position: relative; padding-bottom: 4px; }
+  .d3 .nav-links a.active::after { content: ''; position: absolute; bottom: -21px; left: 0; right: 0; height: 2px; background: var(--teal); }
+  .d3 .nav .logo .wm { color: #fff; }
+  .d3 .nav-cta { background: var(--teal); color: #fff; padding: 10px 18px; border-radius: 4px; font-size: 13px; font-weight: 600; }
+  .d3 .hero { padding: 80px 40px 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .d3 .hero h1 { font-family: Fraunces, serif; font-size: 80px; line-height: 1; letter-spacing: -2.2px; font-weight: 400; margin: 0 0 24px; }
+  .d3 .hero h1 em { font-style: italic; color: var(--teal); }
+  .d3 .hero p { font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.7); margin: 0 0 28px; max-width: 50ch; }
+  .d3 .hero-ctas { display: flex; gap: 12px; }
+  .d3 .hero-ctas .primary { background: var(--teal); color: #fff; padding: 14px 22px; border-radius: 4px; font-weight: 600; font-size: 14px; }
+  .d3 .hero-ctas .ghost { border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 14px 22px; border-radius: 4px; font-size: 14px; }
+  .d3 .hero-tiny { display: flex; gap: 28px; margin-top: 32px; font-size: 12px; color: rgba(255,255,255,0.5); }
+  .d3 .product-preview { background: #121A19; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(28,155,142,0.25); }
+  .d3 .pp-tabs { display: flex; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .d3 .pp-tab { padding: 14px 20px; font-size: 12.5px; color: rgba(255,255,255,0.55); border-right: 1px solid rgba(255,255,255,0.06); }
+  .d3 .pp-tab.active { color: #fff; background: rgba(28,155,142,0.12); border-bottom: 2px solid var(--teal); margin-bottom: -1px; }
+  .d3 .pp-body { padding: 22px; min-height: 260px; }
+  .d3 .pp-field { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; font-size: 12.5px; }
+  .d3 .pp-field .row { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .d3 .pp-field .row .k { color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .d3 .pp-field .row .v { color: #fff; font-size: 14px; }
+  .d3 .pp-field .row .v.chip { background: rgba(28,155,142,0.2); color: #6FD9CB; padding: 3px 8px; border-radius: 3px; width: fit-content; font-size: 11.5px; }
+  .d3 .stats-belt { display: grid; grid-template-columns: repeat(4, 1fr); padding: 40px 40px; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .d3 .stats-belt .s { padding: 0 24px; border-right: 1px solid rgba(255,255,255,0.08); }
+  .d3 .stats-belt .s:last-child { border-right: none; }
+  .d3 .stats-belt .n { font-family: Fraunces, serif; font-size: 56px; line-height: 1; letter-spacing: -1.5px; color: #fff; }
+  .d3 .stats-belt .n em { color: var(--teal); font-style: normal; }
+  .d3 .stats-belt .l { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 10px; text-transform: uppercase; letter-spacing: 1.2px; }
+  .d3 .cases { padding: 56px 40px 72px; }
+  .d3 .cases h3 { font-family: Fraunces, serif; font-size: 36px; font-weight: 400; letter-spacing: -0.8px; margin: 0 0 24px; }
+  .d3 .case-card { background: #121A19; border: 1px solid rgba(255,255,255,0.1); padding: 28px; border-radius: 4px; display: grid; grid-template-columns: 1fr 2fr; gap: 36px; }
+  .d3 .case-card .tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 1.5px; color: var(--teal); text-transform: uppercase; }
+  .d3 .case-card blockquote { font-family: Fraunces, serif; font-size: 24px; font-weight: 400; font-style: italic; margin: 10px 0 16px; line-height: 1.3; color: #fff; }
+  .d3 .case-card .attr { font-size: 12.5px; color: rgba(255,255,255,0.5); }
+  .d3 .case-card .right { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .d3 .case-card .right .num { font-family: Fraunces, serif; font-size: 40px; line-height: 1; color: var(--teal); letter-spacing: -1px; }
+  .d3 .case-card .right .lbl { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 8px; text-transform: uppercase; letter-spacing: 1.2px; }
+
+  /* shared */
+  .mark-light path, .mark-light circle { /* no-op */ }
+  .note { position: absolute; font-family: 'Caveat', 'JetBrains Mono', monospace; font-size: 14px; color: var(--teal); }
+</style>
+</head>
+<body>
+
+<!-- Logo symbol — transparent aperture (center is a knocked-out hole) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="aperture" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+      <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+      <circle cx="120" cy="120" r="76.67" fill="#000"/>
+    </mask>
+    <symbol id="mark" viewBox="0 0 240 240">
+      <g mask="url(#aperture)">
+        <path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/>
+        <path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/>
+        <path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/>
+        <path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page-wrap">
+  <div class="intro">
+    <div class="kicker">OpenMRS · homepage explorations · v2</div>
+    <h1>Three directions for the openmrs.org homepage, rebuilt with the real mark.</h1>
+    <p>Same three concepts as before — <b>Rising</b> (editorial, warm), <b>Mosaic</b> (modular, poster-like), and <b>Live</b> (product-forward, modern SaaS) — now drawn with the corrected OpenMRS logo so the identity reads properly in hero lockups and nav. Scroll through, pick one (or mix).</p>
+  </div>
+
+  <!-- ─── DIRECTION 01 ─── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>Rising — editorial, warm, confident</h2>
+      <p>Cream ground, Fraunces display, a single large headline. For ambitious implementers who want the platform to match the scale of their work.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>Direction 01 · openmrs.org · 1440 × desktop</span><span>Rising</span></div>
+      <div class="d1">
+        <div class="nav">
+          <div class="logo">
+            <svg viewBox="0 0 240 240" width="32" height="32"><use href="#mark"/></svg>
+            <span class="wm"><b>Open</b>MRS</span>
+          </div>
+          <div class="nav-links">
+            <span>Platform</span><span>Implementers</span><span>Community</span><span>Documentation</span><span>About</span>
+          </div>
+          <div class="nav-cta">Get OpenMRS →</div>
+        </div>
+        <div class="hero">
+          <div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 20px;">A PUBLIC GOOD · BUILT IN THE OPEN SINCE 2004</div>
+            <h1>Build the health record <em>your<br/>community deserves.</em></h1>
+            <div style="display: flex; gap: 12px; margin-top: 32px;">
+              <a href="#" style="background: var(--ink); color: #fff; text-decoration: none; padding: 14px 22px; border-radius: 999px; font-weight: 500; font-size: 14px;">Start building →</a>
+              <a href="#" style="border: 1px solid var(--rule); color: var(--ink); text-decoration: none; padding: 14px 22px; border-radius: 999px; font-size: 14px;">See who's building with us ↗</a>
+            </div>
+            <div class="meta-row">
+              <div><b>80+</b>Countries building</div>
+              <div><b>6,500</b>Clinics live</div>
+              <div><b>25M+</b>Lives recorded</div>
+              <div><b>$0</b>License, forever</div>
+            </div>
+          </div>
+          <div class="hero-rhs">
+            <p>OpenMRS is the open-source platform that local teams, ministries, and frontline builders use to stand up health records systems that actually fit the places they serve — no vendor lock-in, no license fees, no waiting for permission.</p>
+            <div class="link-row">
+              <a href="#">Ship your first clinic in a weekend</a>
+              <a href="#">Start with a reference implementation</a>
+              <a href="#">Join 2,141 builders in the community</a>
+            </div>
+          </div>
+        </div>
+        <div class="photo"></div>
+        <div class="stat-belt">
+          <div class="stat"><div class="n">Yours to build</div><div class="l">Fork, extend, ship — it's your platform</div></div>
+          <div class="stat"><div class="n">Yours to own</div><div class="l">No vendor, no lock-in, no license</div></div>
+          <div class="stat"><div class="n">Yours to share</div><div class="l">Every module joins the commons</div></div>
+          <div class="stat"><div class="n">Yours forever</div><div class="l">A public good, maintained in the open</div></div>
+        </div>
+
+        <div class="pact">
+          <div class="lhs">
+            <div class="tag">THE OPENMRS SOCIAL CONTRACT</div>
+            <h3>Free to take. <em>Better when you give back.</em></h3>
+            <p>OpenMRS is a public good. You can fork it tomorrow and ship a clinic by the weekend — no permission needed, no fees, no lock-in. That's the gift.</p>
+            <p>The catch is older than software: <b>public goods only stay alive when the people who use them help sustain them.</b> The implementations that last — the ones that get better every year — are the ones whose builders show up.</p>
+          </div>
+          <div class="rhs">
+            <div class="prow"><div class="n">01</div><div><h4>Use it however serves your community.</h4><p>Fork, extend, rebrand, run it on a single laptop or a national cloud. No one asks you for permission, and no one bills you.</p></div></div>
+            <div class="prow"><div class="n">02</div><div><h4>Share what you learn back.</h4><p>The module you built for maternal health will work in forty other countries. The bug you found in v3.2 is someone else's blocker. Contributing back is how the commons grows.</p></div></div>
+            <div class="prow"><div class="n">03</div><div><h4>Show up for the community that shows up for you.</h4><p>Join the Tuesday design call. Mentor the next implementer. Review a pull request. This is how a gift economy stays healthy — and how your own implementation outlasts you.</p></div></div>
+            <div class="prow"><div class="n">04</div><div><h4>Contribute in whatever currency you can.</h4><p>If your team benefits from OpenMRS but doesn't ship code, you can still keep the commons alive — sponsor a release, fund a fellowship, cover the infrastructure that carries 25M records. Every sustaining partner frees a maintainer to build what the next country needs.</p></div></div>
+            <div class="sign">
+              <a href="#" class="signbtn">I'm in — join the community</a>
+              <span>or <a href="#" class="signlink">read the full charter</a> · <a href="#" class="signlink">become a sustaining partner</a></span>
+            </div>
+          </div>
+        </div>
+        <div class="modules">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 14px;">THE TOOLKIT · 150+ MODULES · CONTRIBUTE IN WHATEVER CURRENCY YOU CAN</div>
+          <h3>Everything you need to stand up a clinic — or a country.</h3>
+          <div class="module-grid">
+            <div class="module"><div class="dot" style="background: var(--orange)"></div><div><h4>Patient registration</h4><p>Fast intake flows with offline-first sync for high-volume clinics.</p></div></div>
+            <div class="module"><div class="dot" style="background: var(--teal)"></div><div><h4>Clinical forms</h4><p>Design consultation forms in minutes with the form engine.</p></div></div>
+            <div class="module"><div class="dot" style="background: var(--yellow)"></div><div><h4>Pharmacy & drugs</h4><p>Stock management and dispensing integrated with the record.</p></div></div>
+            <div class="module"><div class="dot" style="background: var(--purple)"></div><div><h4>Reporting</h4><p>Indicators that match your ministry's reporting cadence.</p></div></div>
+            <div class="module"><div class="dot" style="background: var(--orange)"></div><div><h4>HIV & TB tooling</h4><p>Battle-tested programs supported in 60+ countries.</p></div></div>
+            <div class="module"><div class="dot" style="background: var(--teal)"></div><div><h4>FHIR API</h4><p>Interop with national systems through standards-based APIs.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── DIRECTION 02 ─── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Mosaic — a poster of the movement</h2>
+      <p>A tiled hero where each block is a facet of the platform: headline, stat, photo, quote, CTA. Feels like a movement, not a product page.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>Direction 02 · openmrs.org · 1440 × desktop</span><span>Mosaic</span></div>
+      <div class="d2">
+        <div class="nav">
+          <div class="logo">
+            <svg viewBox="0 0 240 240" width="32" height="32"><use href="#mark"/></svg>
+            <span class="wm" style="color:#fff;"><b>Open</b>MRS</span>
+          </div>
+          <div class="nav-links">
+            <span>Platform</span><span>Implementers</span><span>Community</span><span>Docs</span><span>About</span>
+          </div>
+          <div class="nav-cta">Get OpenMRS</div>
+        </div>
+        <div class="hero-mosaic">
+          <div class="tile tile-title">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.7); margin-bottom: 12px;">OPEN SOURCE · ELECTRONIC MEDICAL RECORDS</div>
+            <h1>A record for every patient, in every clinic.</h1>
+            <p>Built by 2,141 contributors in 80+ countries so the places where care is hardest to deliver never have to build a record system from scratch.</p>
+          </div>
+          <div class="tile tile-stat"><div class="n">6,500</div><div class="l">Live installations</div></div>
+          <div class="tile tile-stat teal"><div class="n">80+</div><div class="l">Countries</div></div>
+          <div class="tile tile-stat yellow"><div class="n">25M</div><div class="l">Patient records</div></div>
+          <div class="tile tile-photo"><span>Clinic in Kenya · placeholder</span></div>
+          <div class="tile tile-quote">
+            <p>"OpenMRS is the spine of our national EMR strategy. Nothing else we looked at would have let us keep sovereignty over the data."</p>
+            <div class="src">— Ministry of Health · Lesotho</div>
+          </div>
+          <div class="tile tile-cta">
+            <div>
+              <h3>Get started.</h3>
+              <p>Two hours from zero to a running clinic demo. Live documentation, active community, no license fees.</p>
+            </div>
+            <div class="go">Deploy OpenMRS →</div>
+          </div>
+          <div class="tile tile-stat" style="background: var(--ink);"><div class="n" style="color: var(--teal)">2,141</div><div class="l" style="color: rgba(255,255,255,0.75)">Contributors</div></div>
+          <div class="tile tile-stat" style="background: var(--purple);"><div class="n">150+</div><div class="l">Community modules</div></div>
+        </div>
+        <div class="modules-row">
+          <h3>150 modules, maintained together.</h3>
+          <div class="chip-row">
+            <span class="chip">Patient registration</span>
+            <span class="chip">Clinical forms</span>
+            <span class="chip">Pharmacy</span>
+            <span class="chip">Reporting</span>
+            <span class="chip">HIV program</span>
+            <span class="chip">TB program</span>
+            <span class="chip">Maternal health</span>
+            <span class="chip">FHIR API</span>
+            <span class="chip">DHIS2 bridge</span>
+            <span class="chip">Lab integration</span>
+            <span class="chip">Appointment scheduling</span>
+            <span class="chip">Billing</span>
+            <span class="chip">… + 138 more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── DIRECTION 03 ─── -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Live — product-forward, modern SaaS</h2>
+      <p>Dark ground, tabbed product preview, confident stats belt, rotating case studies. Feels like a real working platform — because it is.</p>
+    </div>
+    <div class="artboard">
+      <div class="artboard-label"><span>Direction 03 · openmrs.org · 1440 × desktop</span><span>Live</span></div>
+      <div class="d3">
+        <div class="nav-wrap">
+          <div class="nav">
+            <div class="logo">
+              <svg viewBox="0 0 240 240" width="32" height="32"><use href="#mark"/></svg>
+              <span class="wm" style="color:#fff;"><b>Open</b>MRS</span>
+            </div>
+            <div class="nav-links">
+              <a class="active">Platform</a><a>Implementers</a><a>Community</a><a>Docs</a><a>Blog</a>
+            </div>
+            <div class="nav-cta">Deploy OpenMRS →</div>
+          </div>
+        </div>
+        <div class="hero">
+          <div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 18px;">v3.2 · RELEASED APR 2026</div>
+            <h1>The EMR <em>built where<br/>care gets hardest.</em></h1>
+            <p>Open-source electronic medical records, deployed in 6,500 clinics across 80+ countries. Offline-first, FHIR-native, and free forever.</p>
+            <div class="hero-ctas">
+              <a class="primary" href="#">Deploy OpenMRS</a>
+              <a class="ghost" href="#">Watch the demo ↗</a>
+            </div>
+            <div class="hero-tiny"><span>✓ MPL 2.0 licensed</span><span>✓ Offline-first</span><span>✓ FHIR-native</span></div>
+          </div>
+          <div class="product-preview">
+            <div class="pp-tabs">
+              <div class="pp-tab active">Patient chart</div>
+              <div class="pp-tab">Form builder</div>
+              <div class="pp-tab">Clinic queue</div>
+            </div>
+            <div class="pp-body">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <div>
+                  <div style="font-family: Fraunces, serif; font-size: 22px; margin-bottom: 2px;">Amina K.</div>
+                  <div style="font-size: 12px; color: rgba(255,255,255,0.5);">MRN · 00124-8822 · Age 34 · F</div>
+                </div>
+                <div class="v chip" style="background: rgba(28,155,142,0.2); color: #6FD9CB; padding: 6px 12px; border-radius: 3px; font-size: 11.5px; font-weight: 500;">Active visit</div>
+              </div>
+              <div class="pp-field">
+                <div class="row"><span class="k">Visit type</span><span class="v">HIV Follow-up</span></div>
+                <div class="row"><span class="k">Last seen</span><span class="v">12 days ago</span></div>
+                <div class="row"><span class="k">Weight</span><span class="v">58.4 kg</span></div>
+                <div class="row"><span class="k">BP</span><span class="v">118 / 76</span></div>
+                <div class="row"><span class="k">Regimen</span><span class="v">TDF + 3TC + DTG</span></div>
+                <div class="row"><span class="k">Adherence</span><span class="v chip">Good</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-belt">
+          <div class="s"><div class="n"><em>6,500</em></div><div class="l">Installations</div></div>
+          <div class="s"><div class="n"><em>80+</em></div><div class="l">Countries</div></div>
+          <div class="s"><div class="n"><em>25M</em></div><div class="l">Patient records</div></div>
+          <div class="s"><div class="n"><em>2,141</em></div><div class="l">Contributors</div></div>
+        </div>
+        <div class="cases">
+          <h3>Implementations, in the implementers' own words.</h3>
+          <div class="case-card">
+            <div>
+              <div class="tag">CASE STUDY · 01 / 03</div>
+              <blockquote>"We brought 412 clinics online in eighteen months. OpenMRS was the only system that could run offline in the districts without a power grid."</blockquote>
+              <div class="attr">— Dr. Tendai Moyo · Ministry of Health, Zimbabwe</div>
+            </div>
+            <div class="right">
+              <div><div class="num">412</div><div class="lbl">Clinics deployed</div></div>
+              <div><div class="num">18 mo</div><div class="lbl">Time to full coverage</div></div>
+              <div><div class="num">3.1M</div><div class="lbl">Records migrated</div></div>
+              <div><div class="num">$0</div><div class="lbl">License cost</div></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 24px; justify-content: center;">
+            <span style="width: 24px; height: 2px; background: var(--teal);"></span>
+            <span style="width: 24px; height: 2px; background: rgba(255,255,255,0.2);"></span>
+            <span style="width: 24px; height: 2px; background: rgba(255,255,255,0.2);"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMRS — Design concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E85D2F; --teal: #1C9B8E; --yellow: #ECB11F; --purple: #5D4BA0;
+    --ink: #0E1414; --ash: #6B6B66; --cream: #F5F1EA; --bone: #FBF8F2;
+    --rule: rgba(14,20,20,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--cream); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 72px 40px 120px; }
+
+  header { display: grid; grid-template-columns: 80px 1fr; gap: 32px; align-items: center; margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+  header .mark { width: 72px; height: 72px; }
+  header .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 10px; }
+  header h1 { font-family: Fraunces, serif; font-size: 44px; font-weight: 400; letter-spacing: -1.4px; line-height: 1.05; margin: 0 0 10px; text-wrap: balance; }
+  header h1 em { font-style: italic; color: var(--orange); }
+  header p { margin: 0; color: #2A2A28; font-size: 15px; line-height: 1.6; max-width: 64ch; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+  .card { background: var(--bone); padding: 32px 32px 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 16px; transition: background 0.18s; min-height: 280px; }
+  .card:hover { background: #fff; }
+  .card .thumb { aspect-ratio: 16/9; background: var(--cream); border-radius: 2px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--rule); }
+  .card .thumb svg { width: 60%; height: 60%; }
+  .card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.6px; color: var(--ash); text-transform: uppercase; }
+  .card h3 { font-family: Fraunces, serif; font-size: 26px; font-weight: 500; letter-spacing: -0.4px; margin: 0; }
+  .card h3 em { font-style: italic; color: var(--orange); }
+  .card p { font-size: 14px; line-height: 1.55; color: #2A2A28; margin: 0; max-width: 52ch; }
+  .card .tag { margin-top: auto; display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; color: var(--ink); text-transform: uppercase; padding-top: 14px; border-top: 1px dashed var(--rule); }
+  .card .tag .arrow { margin-left: auto; transition: transform 0.2s; }
+  .card:hover .tag .arrow { transform: translateX(4px); }
+
+  footer { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; color: var(--ash); text-transform: uppercase; }
+  footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer a:hover { border-bottom-color: var(--ink); }
+
+  /* thumb variants — cheap illustrative previews */
+  .thumb-rising { background: linear-gradient(160deg, #F5F1EA 0%, #EDE7DA 100%); }
+  .thumb-rising .bg-mark { position: absolute; right: -40%; top: -20%; width: 100%; opacity: 0.5; }
+  .thumb-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .thumb-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 80%; height: 60%; }
+  .thumb-tiles > div { background: var(--bone); display: flex; flex-direction: column; justify-content: space-between; padding: 6px; }
+  .thumb-tiles .stripe { height: 3px; border-radius: 1px; }
+  .thumb-tiles .num { font-family: Fraunces, serif; font-size: 14px; color: var(--ink); }
+  .thumb-diag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.2px; color: var(--ash); text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- reusable mark symbol -->
+<svg width="0" height="0" style="position:absolute;">
+  <symbol id="mark" viewBox="0 0 240 240">
+    <defs>
+      <mask id="aperture-index" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+        <rect x="0" y="0" width="240" height="240" fill="#fff"/>
+        <circle cx="120" cy="120" r="76.67" fill="#000"/>
+      </mask>
+    </defs>
+    <g mask="url(#aperture-index)">
+      <path d="M 65.33 13.96 A 114 114 0 0 1 174.67 13.96 L 174.67 132.7 A 114 114 0 0 1 65.33 132.7 Z" fill="#E85D2F"/>
+      <path d="M 107.3 65.33 L 226.04 65.33 A 114 114 0 0 1 226.04 174.67 L 107.3 174.67 A 114 114 0 0 1 107.3 65.33 Z" fill="#1C9B8E"/>
+      <path d="M 65.33 107.3 A 114 114 0 0 1 174.67 107.3 L 174.67 226.04 A 114 114 0 0 1 65.33 226.04 Z" fill="#ECB11F"/>
+      <path d="M 13.96 65.33 L 132.7 65.33 A 114 114 0 0 1 132.7 174.67 L 13.96 174.67 A 114 114 0 0 1 13.96 65.33 Z" fill="#5D4BA0"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <svg class="mark" viewBox="0 0 240 240"><use href="#mark"/></svg>
+    <div>
+      <div class="kicker">OpenMRS · Design concepts · Apr 2026</div>
+      <h1>Explorations for the open medical record system <em>the world builds together.</em></h1>
+      <p>Working drafts of homepage directions, toolkit sections, and logo motion studies. Every page is a static HTML file — click through, resize, and live in each concept for a minute.</p>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <a class="card" href="rising-variations.html">
+      <div class="thumb thumb-rising">
+        <div class="thumb-wrap">
+          <svg viewBox="0 0 240 240" style="width:55%;height:55%"><use href="#mark"/></svg>
+        </div>
+      </div>
+      <div class="num">01 · Homepage</div>
+      <h3>Rising — <em>three variations.</em></h3>
+      <p>Editorial, warm, confident. Three takes on the Rising direction — editorial stack, aperture-as-hero, and ring-as-wayfinder — sharing the same voice, type system, and social contract.</p>
+      <div class="tag"><span style="background:var(--orange);width:8px;height:8px;border-radius:50%;"></span>Hi-fi homepage · 3 variants<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="homepage-directions.html">
+      <div class="thumb thumb-rising">
+        <div class="thumb-wrap">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <svg viewBox="0 0 240 240" style="width:36px;height:36px"><use href="#mark"/></svg>
+            <svg viewBox="0 0 240 240" style="width:36px;height:36px"><use href="#mark"/></svg>
+            <svg viewBox="0 0 240 240" style="width:36px;height:36px"><use href="#mark"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="num">02 · Homepage</div>
+      <h3>Three homepage <em>directions.</em></h3>
+      <p>The earlier, broader exploration — Rising, Mosaic, and Live side-by-side. Different moods, different hero patterns, different relationships between the mark and the page.</p>
+      <div class="tag"><span style="background:var(--teal);width:8px;height:8px;border-radius:50%;"></span>Hi-fi homepage · 3 directions<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="toolkit-sandbox.html">
+      <div class="thumb">
+        <div class="thumb-wrap">
+          <div class="thumb-tiles">
+            <div><span class="num">01</span><div class="stripe" style="background:var(--orange)"></div></div>
+            <div><span class="num">02</span><div class="stripe" style="background:var(--teal)"></div></div>
+            <div><span class="num">03</span><div class="stripe" style="background:var(--yellow)"></div></div>
+            <div><span class="num">04</span><div class="stripe" style="background:var(--purple)"></div></div>
+            <div><span class="num">05</span><div class="stripe" style="background:var(--orange)"></div></div>
+            <div><span class="num">06</span><div class="stripe" style="background:var(--teal)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="num">03 · Section</div>
+      <h3>Toolkit section <em>sandbox.</em></h3>
+      <p>Five treatments of "what the community ships" — editorial stack, numbered grid, type-forward wall, system diagram, and pantry. Every pillar carries the same canonical copy; each layout tells the same story differently.</p>
+      <div class="tag"><span style="background:var(--yellow);width:8px;height:8px;border-radius:50%;"></span>Section study · 5 concepts<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="logo-animations.html">
+      <div class="thumb">
+        <div class="thumb-wrap">
+          <svg viewBox="0 0 240 240" style="width:55%;height:55%"><use href="#mark"/></svg>
+        </div>
+      </div>
+      <div class="num">04 · Motion</div>
+      <h3>Logo <em>animations.</em></h3>
+      <p>Eight motion studies built on the mark's existing geometry — gather, heartbeat, ring, orbit, relay — each loop tied to a moment in the product where the logo earns its keep.</p>
+      <div class="tag"><span style="background:var(--purple);width:8px;height:8px;border-radius:50%;"></span>Motion study · 8 loops<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="logo.html">
+      <div class="thumb">
+        <div class="thumb-wrap">
+          <svg viewBox="0 0 240 240" style="width:50%;height:50%"><use href="#mark"/></svg>
+        </div>
+      </div>
+      <div class="num">05 · Brand</div>
+      <h3>The mark, <em>reproduced.</em></h3>
+      <p>Pixel-measured reconstruction of the OpenMRS logo as a clean SVG — four community bodies holding the transparent aperture at the center. Sized from 24px up.</p>
+      <div class="tag"><span style="background:var(--orange);width:8px;height:8px;border-radius:50%;"></span>Brand asset · SVG<span class="arrow">→</span></div>
+    </a>
+
+    <div class="card" style="background: var(--cream); cursor: default;">
+      <div class="num">— More to come</div>
+      <h3>Next steps.</h3>
+      <p style="color:var(--ash);">Pick a favorite homepage direction, mature the toolkit treatment that tells the story best, and lock a motion spec for the mark. Happy to riff — say the word.</p>
+      <div class="tag" style="border-top-color: transparent; color: var(--ash);"><span style="background:var(--ash);width:8px;height:8px;border-radius:50%;"></span>In progress</div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>OpenMRS · Design concepts · 2026</span>
+    <span>Static site · <a href="https://openmrs.org">openmrs.org</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
